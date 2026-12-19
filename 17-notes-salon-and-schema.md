@@ -4,7 +4,7 @@
 
 > 摘录与短句沙龙的整体架构、src/content/notes/*.md 字段规范与 FLIP 卷页交互机制。
 
-📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#语阁` `#摘录` `#FLIP` &nbsp;·&nbsp; ⏱️ **阅读**：约 11 分钟
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#语阁` `#摘录` `#FLIP` &nbsp;·&nbsp; ⏱️ **阅读**：约 11 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/17-notes-salon-and-schema)
 
 ---
 

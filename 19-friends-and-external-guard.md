@@ -4,7 +4,7 @@
 
 > 友链卡片 Schema 与排序逻辑，以及 SITE_CONFIG.externalGuard 双轨外链跳转拦截。
 
-📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#友链` `#外链拦截` `#安全` &nbsp;·&nbsp; ⏱️ **阅读**：约 8 分钟
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#友链` `#外链拦截` `#安全` &nbsp;·&nbsp; ⏱️ **阅读**：约 8 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/19-friends-and-external-guard)
 
 ---
 

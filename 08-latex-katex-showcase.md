@@ -4,7 +4,7 @@
 
 > 零客户端运行时开销的服务端 KaTeX 数学公式渲染效果，涵盖行内公式、矩阵与物理方程。
 
-📂 **领域**：写作排版与定制 &nbsp;·&nbsp; 🏷️ **标签**：`#LaTeX` `#KaTeX` `#数学公式` &nbsp;·&nbsp; ⏱️ **阅读**：约 3 分钟
+📂 **领域**：写作排版与定制 &nbsp;·&nbsp; 🏷️ **标签**：`#LaTeX` `#KaTeX` `#数学公式` &nbsp;·&nbsp; ⏱️ **阅读**：约 3 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/08-latex-katex-showcase)
 
 ---
 

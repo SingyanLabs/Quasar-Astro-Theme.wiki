@@ -4,7 +4,7 @@
 
 > 配置 Node.js 版本约束、.node-version 与 pnpm-workspace.yaml 的快速准备指南。
 
-📂 **领域**：入门与环境 &nbsp;·&nbsp; 🏷️ **标签**：`#Node` `#pnpm` `#环境准备` &nbsp;·&nbsp; ⏱️ **阅读**：约 3 分钟
+📂 **领域**：入门与环境 &nbsp;·&nbsp; 🏷️ **标签**：`#Node` `#pnpm` `#环境准备` &nbsp;·&nbsp; ⏱️ **阅读**：约 3 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/02-environment-setup)
 
 ---
 

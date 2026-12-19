@@ -4,7 +4,7 @@
 
 > Passkey、TOTP、OAuth 等五种登录鉴权实操，以及 GitHub Fine-grained PAT、KV 与 R2 写入绑定。
 
-📂 **领域**：后台与安全内核 &nbsp;·&nbsp; 🏷️ **标签**：`#鉴权` `#GitHub PAT` `#Admin` &nbsp;·&nbsp; ⏱️ **阅读**：约 9 分钟
+📂 **领域**：后台与安全内核 &nbsp;·&nbsp; 🏷️ **标签**：`#鉴权` `#GitHub PAT` `#Admin` &nbsp;·&nbsp; ⏱️ **阅读**：约 9 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/24-admin-auth-and-storage)
 
 ---
 

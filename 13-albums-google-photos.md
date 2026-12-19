@@ -4,7 +4,7 @@
 
 > 从零接入 Google Photos 共享相册，解析四层边缘缓存架构与视频流优雅回退方案。
 
-📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#相册` `#Google Photos` `#缓存` &nbsp;·&nbsp; ⏱️ **阅读**：约 9 分钟
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#相册` `#Google Photos` `#缓存` &nbsp;·&nbsp; ⏱️ **阅读**：约 9 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/13-albums-google-photos)
 
 ---
 

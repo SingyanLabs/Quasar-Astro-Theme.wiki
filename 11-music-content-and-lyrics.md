@@ -4,7 +4,7 @@
 
 > src/content/music/*.md 实战模板、同步 LRC 歌词格式规范、内置 CC0 示范曲与在线歌词编辑。
 
-📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#音乐室` `#LRC` `#歌词` &nbsp;·&nbsp; ⏱️ **阅读**：约 4 分钟
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#音乐室` `#LRC` `#歌词` &nbsp;·&nbsp; ⏱️ **阅读**：约 4 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/11-music-content-and-lyrics)
 
 ---
 

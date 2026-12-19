@@ -4,7 +4,7 @@
 
 > 使用 Cloudflare R2 托管音频并自动放行 CSP，附音乐室进阶 DIY 与常见问题排查。
 
-📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#音乐室` `#R2` `#DIY` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#音乐室` `#R2` `#DIY` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/12-music-r2-and-diy)
 
 ---
 

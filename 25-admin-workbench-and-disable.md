@@ -4,7 +4,7 @@
 
 > 六大在线编辑工作台功能巡礼、在纯静态模式彻底关闭后台（零暴露）及生产排障。
 
-📂 **领域**：后台与安全内核 &nbsp;·&nbsp; 🏷️ **标签**：`#Admin` `#工作台` `#排障` &nbsp;·&nbsp; ⏱️ **阅读**：约 6 分钟
+📂 **领域**：后台与安全内核 &nbsp;·&nbsp; 🏷️ **标签**：`#Admin` `#工作台` `#排障` &nbsp;·&nbsp; ⏱️ **阅读**：约 6 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/25-admin-workbench-and-disable)
 
 ---
 

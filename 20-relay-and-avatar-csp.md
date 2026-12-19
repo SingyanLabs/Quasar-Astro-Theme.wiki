@@ -4,7 +4,7 @@
 
 > 对比 Relay js 与 html 模式、自建随机串门池、友链外链头像自动 CSP 放行原理与排障。
 
-📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#Relay` `#友链` `#CSP` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#Relay` `#友链` `#CSP` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/20-relay-and-avatar-csp)
 
 ---
 

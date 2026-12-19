@@ -4,7 +4,7 @@
 
 > 朋友圈式轻量动态流技术栈、src/content/moments/*.md 规范与前端交互引擎解密。
 
-📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#时刻` `#时间线` `#交互` &nbsp;·&nbsp; ⏱️ **阅读**：约 8 分钟
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#时刻` `#时间线` `#交互` &nbsp;·&nbsp; ⏱️ **阅读**：约 8 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/15-moments-timeline-and-schema)
 
 ---
 

@@ -4,7 +4,7 @@
 
 > Lit 3 原生 Web Components 首页毛玻璃磁吸挂件、抛物线蓝点开屏幕布与综合排障。
 
-📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#Lit` `#挂件` `#开屏动效` &nbsp;·&nbsp; ⏱️ **阅读**：约 6 分钟
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#Lit` `#挂件` `#开屏动效` &nbsp;·&nbsp; ⏱️ **阅读**：约 6 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/22-widgets-intro-and-faq)
 
 ---
 

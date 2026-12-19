@@ -4,7 +4,7 @@
 
 > 每请求 128-bit Nonce CSP 引擎的六大核心文件职责与三层零配置自动放行机制。
 
-📂 **领域**：后台与安全内核 &nbsp;·&nbsp; 🏷️ **标签**：`#CSP` `#安全` `#Nonce` &nbsp;·&nbsp; ⏱️ **阅读**：约 7 分钟
+📂 **领域**：后台与安全内核 &nbsp;·&nbsp; 🏷️ **标签**：`#CSP` `#安全` `#Nonce` &nbsp;·&nbsp; ⏱️ **阅读**：约 7 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/26-csp-architecture-and-autoflow)
 
 ---
 

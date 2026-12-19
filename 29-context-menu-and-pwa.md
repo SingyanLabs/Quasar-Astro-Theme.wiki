@@ -4,7 +4,7 @@
 
 > 全局液态毛玻璃右键菜单 DIY 扩展、manifest + sw.js 零依赖 PWA 与 /offline 引力拾星游戏。
 
-📂 **领域**：底层架构与生态 &nbsp;·&nbsp; 🏷️ **标签**：`#右键菜单` `#PWA` `#离线游戏` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟
+📂 **领域**：底层架构与生态 &nbsp;·&nbsp; 🏷️ **标签**：`#右键菜单` `#PWA` `#离线游戏` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/29-context-menu-and-pwa)
 
 ---
 

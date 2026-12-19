@@ -4,7 +4,7 @@
 
 > 零门槛接入 Cloudflare Workers Builds，逐行解析 wrangler.toml 与 src/worker.ts。
 
-📂 **领域**：云端部署与存储 &nbsp;·&nbsp; 🏷️ **标签**：`#Cloudflare` `#Workers` `#部署` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟
+📂 **领域**：云端部署与存储 &nbsp;·&nbsp; 🏷️ **标签**：`#Cloudflare` `#Workers` `#部署` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/04-cloudflare-workers-deploy)
 
 ---
 

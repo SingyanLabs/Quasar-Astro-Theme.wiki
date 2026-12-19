@@ -4,7 +4,7 @@
 
 > 三段式零闪烁全局灯箱流水线、前端 EXIF 拍摄参数解析、Cron 预热与纯静态表现。
 
-📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#灯箱` `#EXIF` `#相册` &nbsp;·&nbsp; ⏱️ **阅读**：约 6 分钟
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#灯箱` `#EXIF` `#相册` &nbsp;·&nbsp; ⏱️ **阅读**：约 6 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/14-albums-lightbox-and-exif)
 
 ---
 

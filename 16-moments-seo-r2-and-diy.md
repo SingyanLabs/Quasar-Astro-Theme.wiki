@@ -4,7 +4,7 @@
 
 > 独立单页 SEO 与 JSON-LD 结构化数据、零双重请求图床优化及后台随时发布指南。
 
-📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#时刻` `#SEO` `#R2` &nbsp;·&nbsp; ⏱️ **阅读**：约 4 分钟
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#时刻` `#SEO` `#R2` &nbsp;·&nbsp; ⏱️ **阅读**：约 4 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/16-moments-seo-r2-and-diy)
 
 ---
 
