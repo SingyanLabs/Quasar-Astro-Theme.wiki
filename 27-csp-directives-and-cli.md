@@ -4,7 +4,7 @@
 
 > 七大 CSP 指令与主流第三方插件放行配方、pnpm csp 命令行管理与 DevTools 排障实战。
 
-📂 **领域**：后台与安全内核 &nbsp;·&nbsp; 🏷️ **标签**：`#CSP` `#CLI` `#排障` &nbsp;·&nbsp; ⏱️ **阅读**：约 8 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/27-csp-directives-and-cli)
+📂 **领域**：后台与安全内核 &nbsp;·&nbsp; 🏷️ **标签**：`#CSP` `#CLI` `#排障` &nbsp;·&nbsp; ⏱️ **阅读**：约 8 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://theme-wiki.singyan.top/wiki/27-csp-directives-and-cli)
 
 ---
 

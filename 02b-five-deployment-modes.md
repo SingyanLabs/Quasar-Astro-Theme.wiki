@@ -4,7 +4,7 @@
 
 > 从纯静态 SSG 到 Cloudflare Workers 全栈、Node SSR 的 5 种运行与部署模式实战对照。
 
-📂 **领域**：入门与环境 &nbsp;·&nbsp; 🏷️ **标签**：`#SSG` `#SSR` `#部署模式` &nbsp;·&nbsp; ⏱️ **阅读**：约 7 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/02b-five-deployment-modes)
+📂 **领域**：入门与环境 &nbsp;·&nbsp; 🏷️ **标签**：`#SSG` `#SSR` `#部署模式` &nbsp;·&nbsp; ⏱️ **阅读**：约 7 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://theme-wiki.singyan.top/wiki/02b-five-deployment-modes)
 
 ---
 

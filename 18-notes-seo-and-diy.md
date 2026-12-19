@@ -4,7 +4,7 @@
 
 > /notes/[slug] 独立路由与全站搜索打通、NOTES_CONFIG 自定义选项及排障清单。
 
-📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#语阁` `#DIY` `#SEO` &nbsp;·&nbsp; ⏱️ **阅读**：约 4 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/18-notes-seo-and-diy)
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#语阁` `#DIY` `#SEO` &nbsp;·&nbsp; ⏱️ **阅读**：约 4 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://theme-wiki.singyan.top/wiki/18-notes-seo-and-diy)
 
 ---
 

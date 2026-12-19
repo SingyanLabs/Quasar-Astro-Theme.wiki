@@ -4,7 +4,7 @@
 
 > 深入剖析 PUBLIC_CDN_URL、R2 S3 Token 与 sync-r2.mjs 自动同步流水线，附高频报错排查。
 
-📂 **领域**：云端部署与存储 &nbsp;·&nbsp; 🏷️ **标签**：`#R2` `#CDN` `#排障` &nbsp;·&nbsp; ⏱️ **阅读**：约 6 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/06-r2-cdn-sync-and-faq)
+📂 **领域**：云端部署与存储 &nbsp;·&nbsp; 🏷️ **标签**：`#R2` `#CDN` `#排障` &nbsp;·&nbsp; ⏱️ **阅读**：约 6 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://theme-wiki.singyan.top/wiki/06-r2-cdn-sync-and-faq)
 
 ---
 

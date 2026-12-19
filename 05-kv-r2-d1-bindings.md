@@ -4,7 +4,7 @@
 
 > Dashboard 存储绑定实操指南，彻底分清 Build Variables 与 Runtime Variables / Secrets。
 
-📂 **领域**：云端部署与存储 &nbsp;·&nbsp; 🏷️ **标签**：`#KV` `#R2` `#D1` `#环境变量` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/05-kv-r2-d1-bindings)
+📂 **领域**：云端部署与存储 &nbsp;·&nbsp; 🏷️ **标签**：`#KV` `#R2` `#D1` `#环境变量` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://theme-wiki.singyan.top/wiki/05-kv-r2-d1-bindings)
 
 ---
 

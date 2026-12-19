@@ -4,7 +4,7 @@
 
 > 定制 /about 叙事章节，深入解析 Three.js 实时晨昏线地球与 NASA EONET 遥测数据。
 
-📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#关于页` `#Three.js` `#3D地球` &nbsp;·&nbsp; ⏱️ **阅读**：约 8 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/21-about-and-3d-earth)
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#关于页` `#Three.js` `#3D地球` &nbsp;·&nbsp; ⏱️ **阅读**：约 8 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://theme-wiki.singyan.top/wiki/21-about-and-3d-earth)
 
 ---
 

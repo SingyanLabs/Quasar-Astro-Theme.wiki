@@ -4,14 +4,14 @@
 
 **面向 Astro v7 多框架同构孤岛架构的新一代个人博客主题完整工程手册**
 
-[![Online Wiki](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E6%96%87%E6%A1%A3%E7%AB%99-wiki.singyan.top-015EFB?style=flat-square)](https://wiki.singyan.top) [![Version](https://img.shields.io/badge/Quasar-v2.0.0-2563EB?style=flat-square)](https://github.com/SingyanLabs/Quasar-Astro-Theme) [![Astro](https://img.shields.io/badge/Astro-v7-BC52EE?style=flat-square)](https://astro.build) [![Node](https://img.shields.io/badge/Node.js-26%2B-339933?style=flat-square)](https://nodejs.org) [![Docs](https://img.shields.io/badge/Wiki-31_%E7%AF%87%E5%85%A8%E9%87%8F%E6%96%87%E6%A1%A3-0F172A?style=flat-square)](#%E5%85%A8%E9%87%8F%E6%96%87%E6%A1%A3%E7%9B%AE%E5%BD%95)
+[![Online Wiki](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E6%96%87%E6%A1%A3%E7%AB%99-theme--wiki.singyan.top-015EFB?style=flat-square)](https://theme-wiki.singyan.top) [![Version](https://img.shields.io/badge/Quasar-v2.0.0-2563EB?style=flat-square)](https://github.com/SingyanLabs/Quasar-Astro-Theme) [![Astro](https://img.shields.io/badge/Astro-v7-BC52EE?style=flat-square)](https://astro.build) [![Node](https://img.shields.io/badge/Node.js-26%2B-339933?style=flat-square)](https://nodejs.org) [![Docs](https://img.shields.io/badge/Wiki-31_%E7%AF%87%E5%85%A8%E9%87%8F%E6%96%87%E6%A1%A3-0F172A?style=flat-square)](#%E5%85%A8%E9%87%8F%E6%96%87%E6%A1%A3%E7%9B%AE%E5%BD%95)
 
-[🌐 在线文档站](https://wiki.singyan.top) &nbsp;·&nbsp; [⚡ 快速开始](02-environment-setup) &nbsp;·&nbsp; [🏗️ 架构全景](01-architecture-overview) &nbsp;·&nbsp; [☁️ Cloudflare 部署](04-cloudflare-workers-deploy) &nbsp;·&nbsp; [🛡️ Admin 与安全内核](23-admin-architecture-and-totp) &nbsp;·&nbsp; [✨ 在线演示](https://demo.singyan.top/) &nbsp;·&nbsp; [📦 GitHub 仓库](https://github.com/SingyanLabs/Quasar-Astro-Theme)
+[🌐 在线文档站](https://theme-wiki.singyan.top) &nbsp;·&nbsp; [⚡ 快速开始](02-environment-setup) &nbsp;·&nbsp; [☁️ Cloudflare 部署](04-cloudflare-workers-deploy) &nbsp;·&nbsp; [🛡️ 安全内核](23-admin-architecture-and-totp) &nbsp;·&nbsp; [✨ 在线演示](https://demo.singyan.top/)
 
 </div>
 
 > [!NOTE]
-> 如需体验全文检索（`⌘K`）、交互式 5 模式快速入门、目录大纲跟随与深浅色沉浸排版，欢迎直接访问官方在线文档站：**[wiki.singyan.top](https://wiki.singyan.top)**（[交互式快速入门](https://wiki.singyan.top/quick-start) · [文档知识库](https://wiki.singyan.top/wiki)）。
+> 如需体验全文检索（`⌘K`）、交互式 5 模式快速入门、目录大纲跟随与深浅色沉浸排版，欢迎直接访问官方在线文档站：**[theme-wiki.singyan.top](https://theme-wiki.singyan.top)**（[交互式快速入门](https://theme-wiki.singyan.top/quick-start) · [文档知识库](https://theme-wiki.singyan.top/wiki)）。
 
 ---
 

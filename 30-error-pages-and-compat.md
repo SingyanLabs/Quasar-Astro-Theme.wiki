@@ -4,7 +4,7 @@
 
 > 抗压单文件 /403 与极简 /404 页面、/classic 与 /ie 老旧浏览器兼容及 security.txt 规范。
 
-📂 **领域**：底层架构与生态 &nbsp;·&nbsp; 🏷️ **标签**：`#404` `#兼容性` `#隐私合规` &nbsp;·&nbsp; ⏱️ **阅读**：约 3 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/30-error-pages-and-compat)
+📂 **领域**：底层架构与生态 &nbsp;·&nbsp; 🏷️ **标签**：`#404` `#兼容性` `#隐私合规` &nbsp;·&nbsp; ⏱️ **阅读**：约 3 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://theme-wiki.singyan.top/wiki/30-error-pages-and-compat)
 
 ---
 

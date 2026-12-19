@@ -4,7 +4,7 @@
 
 > 拆解文章系统核心组件、Frontmatter 全字段规范、出版级表格与 Callout 提示框语法。
 
-📂 **领域**：写作排版与定制 &nbsp;·&nbsp; 🏷️ **标签**：`#Markdown` `#Frontmatter` `#排版` &nbsp;·&nbsp; ⏱️ **阅读**：约 7 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/07-posts-architecture-and-markdown)
+📂 **领域**：写作排版与定制 &nbsp;·&nbsp; 🏷️ **标签**：`#Markdown` `#Frontmatter` `#排版` &nbsp;·&nbsp; ⏱️ **阅读**：约 7 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://theme-wiki.singyan.top/wiki/07-posts-architecture-and-markdown)
 
 ---
 

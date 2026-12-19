@@ -1,8 +1,8 @@
 ### 🌌 Quasar v2.0.0 Wiki
 
 - **[🏠 首页（Home）](Home)**
-- **[🌐 在线文档站](https://wiki.singyan.top)**
-- **[⚡ 交互式快速入门](https://wiki.singyan.top/quick-start)**
+- **[🌐 在线文档站](https://theme-wiki.singyan.top)**
+- **[⚡ 交互式快速入门](https://theme-wiki.singyan.top/quick-start)**
 
 <details open>
 <summary><strong>🚀 入门与环境</strong></summary>
@@ -73,6 +73,6 @@
 
 ---
 
-🌐 [wiki.singyan.top](https://wiki.singyan.top)  
+🌐 [theme-wiki.singyan.top](https://theme-wiki.singyan.top)  
 ✨ [demo.singyan.top](https://demo.singyan.top/)  
 📦 [SingyanLabs/Quasar-Astro-Theme](https://github.com/SingyanLabs/Quasar-Astro-Theme)

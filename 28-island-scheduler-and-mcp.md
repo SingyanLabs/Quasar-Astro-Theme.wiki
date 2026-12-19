@@ -4,7 +4,7 @@
 
 > 详解 src/core/island-scheduler.js 生命周期调度，以及服务端 MCP 与客户端 WebMCP 协议。
 
-📂 **领域**：底层架构与生态 &nbsp;·&nbsp; 🏷️ **标签**：`#孤岛调度` `#MCP` `#WebMCP` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/28-island-scheduler-and-mcp)
+📂 **领域**：底层架构与生态 &nbsp;·&nbsp; 🏷️ **标签**：`#孤岛调度` `#MCP` `#WebMCP` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://theme-wiki.singyan.top/wiki/28-island-scheduler-and-mcp)
 
 ---
 

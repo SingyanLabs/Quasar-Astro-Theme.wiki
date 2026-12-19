@@ -4,7 +4,7 @@
 
 > ReScript 11 强类型鉴权内核、7 大后台孤岛与 pnpm admin:secret 密钥二维码生成实战。
 
-📂 **领域**：后台与安全内核 &nbsp;·&nbsp; 🏷️ **标签**：`#Admin` `#ReScript` `#TOTP` &nbsp;·&nbsp; ⏱️ **阅读**：约 11 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/23-admin-architecture-and-totp)
+📂 **领域**：后台与安全内核 &nbsp;·&nbsp; 🏷️ **标签**：`#Admin` `#ReScript` `#TOTP` &nbsp;·&nbsp; ⏱️ **阅读**：约 11 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://theme-wiki.singyan.top/wiki/23-admin-architecture-and-totp)
 
 ---
 

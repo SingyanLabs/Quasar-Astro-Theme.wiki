@@ -4,7 +4,7 @@
 
 > 使用 TUI / GUI 双引擎配置向导快速初始化站点，附常见安装与启动故障排查表。
 
-📂 **领域**：入门与环境 &nbsp;·&nbsp; 🏷️ **标签**：`#Setup` `#向导` `#排障` &nbsp;·&nbsp; ⏱️ **阅读**：约 6 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/03-setup-wizard-and-faq)
+📂 **领域**：入门与环境 &nbsp;·&nbsp; 🏷️ **标签**：`#Setup` `#向导` `#排障` &nbsp;·&nbsp; ⏱️ **阅读**：约 6 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://theme-wiki.singyan.top/wiki/03-setup-wizard-and-faq)
 
 ---
 

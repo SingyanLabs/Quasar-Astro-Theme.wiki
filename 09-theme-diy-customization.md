@@ -4,7 +4,7 @@
 
 > 自定义主题色、字体、双境深浅样式、导航栏与布局细节的完整 DIY 手册。
 
-📂 **领域**：写作排版与定制 &nbsp;·&nbsp; 🏷️ **标签**：`#DIY` `#主题色` `#样式` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/09-theme-diy-customization)
+📂 **领域**：写作排版与定制 &nbsp;·&nbsp; 🏷️ **标签**：`#DIY` `#主题色` `#样式` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://theme-wiki.singyan.top/wiki/09-theme-diy-customization)
 
 ---
 

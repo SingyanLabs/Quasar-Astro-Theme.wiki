@@ -4,7 +4,7 @@
 
 > 理解 Quasar v2.0.0 为什么采用 Astro v7 多框架同构孤岛架构，以及各技术栈的精确分工。
 
-📂 **领域**：入门与环境 &nbsp;·&nbsp; 🏷️ **标签**：`#架构` `#Astro` `#入门` &nbsp;·&nbsp; ⏱️ **阅读**：约 3 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://wiki.singyan.top/wiki/01-architecture-overview)
+📂 **领域**：入门与环境 &nbsp;·&nbsp; 🏷️ **标签**：`#架构` `#Astro` `#入门` &nbsp;·&nbsp; ⏱️ **阅读**：约 3 分钟 &nbsp;·&nbsp; 🌐 [在线文档站阅读](https://theme-wiki.singyan.top/wiki/01-architecture-overview)
 
 ---
 
