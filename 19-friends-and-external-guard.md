@@ -1,12 +1,11 @@
----
-title: "友链与双轨出站安全门配置"
-sidebarTitle: "友链与出站拦截"
-subtitle: "友链卡片 Schema 与排序逻辑，以及 SITE_CONFIG.externalGuard 双轨外链跳转拦截。"
-description: "友链卡片 Schema 与排序逻辑，以及 SITE_CONFIG.externalGuard 双轨外链跳转拦截。"
-category: "核心板块图鉴"
-order: 19
-cover: "/images/wiki/08-friends.webp"
-tags: ["友链", "外链拦截", "安全"]
+> 🏠 [Wiki 首页](Home) / **核心板块图鉴** / `20 / 31`
+
+# 友链与双轨出站安全门配置
+
+> 友链卡片 Schema 与排序逻辑，以及 SITE_CONFIG.externalGuard 双轨外链跳转拦截。
+
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#友链` `#外链拦截` `#安全` &nbsp;·&nbsp; ⏱️ **阅读**：约 8 分钟
+
 ---
 
 独立博客之所以在算法信息流泛滥的时代依然迷人，是因为博客之间存在着一张由真诚链接织就的「星系网络」。在 Quasar v2.0.0 中，**友链（Friends）** 并不是一张孤立的静态表格，而是由三大模块精密耦合而成的完整社交出站体验：
@@ -181,3 +180,7 @@ export const SITE_CONFIG = {
 > **免拦截白名单技巧**：如果你在某个自定义组件中希望某个外部链接跳过 `ExternalLinkGuard` 直接跳转，只需给该 `<a>` 标签加上 `data-gentle="true"` 属性（且不加 `.friend-card-link` 类），即可干净放行。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [语阁：SEO 与定制](18-notes-seo-and-diy) | [返回 Wiki 首页](Home) | [Relay 与头像 CSP](20-relay-and-avatar-csp) |

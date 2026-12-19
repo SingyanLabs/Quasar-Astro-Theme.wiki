@@ -1,12 +1,11 @@
----
-title: "云端相册：Google Photos 接入与四层缓存"
-sidebarTitle: "云端相册：接入与缓存"
-subtitle: "从零接入 Google Photos 共享相册，解析四层边缘缓存架构与视频流优雅回退方案。"
-description: "从零接入 Google Photos 共享相册，解析四层边缘缓存架构与视频流优雅回退方案。"
-category: "核心板块图鉴"
-order: 13
-cover: "/images/wiki/05-albums.webp"
-tags: ["相册", "Google Photos", "缓存"]
+> 🏠 [Wiki 首页](Home) / **核心板块图鉴** / `14 / 31`
+
+# 云端相册：Google Photos 接入与四层缓存
+
+> 从零接入 Google Photos 共享相册，解析四层边缘缓存架构与视频流优雅回退方案。
+
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#相册` `#Google Photos` `#缓存` &nbsp;·&nbsp; ⏱️ **阅读**：约 9 分钟
+
 ---
 
 摄影作品与日常实拍动辄单张 5 ~ 15 MB，视频片段更常常超过百兆。如果把这些高像素影像直接塞进博客 Git 仓库，几周内就会撑爆构建体积与 CI 带宽；而如果接入传统的 Google Photos API，又不得不面对 Google Cloud OAuth 审核、Token 7 天过期与繁琐的凭证维护。
@@ -154,3 +153,7 @@ export const ALBUMS_CONFIG = {
    - 同时前端灯箱的 `injectVideo()` 也绑定了 `video.onerror` 监听：一旦主视频流播放报错，自动切换为 `item.fallbackVideoSrc`（`=dv`）并重新 `load()` + `play()`，最大程度保证视频可播。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [音乐室：R2 与排障](12-music-r2-and-diy) | [返回 Wiki 首页](Home) | [云端相册：灯箱与 EXIF](14-albums-lightbox-and-exif) |

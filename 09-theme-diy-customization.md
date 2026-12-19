@@ -1,15 +1,14 @@
----
-title: "全站 DIY 视觉定制与主题色配置"
-sidebarTitle: "全站 DIY 视觉定制"
-subtitle: "自定义主题色、字体、双境深浅样式、导航栏与布局细节的完整 DIY 手册。"
-description: "自定义主题色、字体、双境深浅样式、导航栏与布局细节的完整 DIY 手册。"
-category: "写作排版与定制"
-order: 9
-cover: "/images/wiki/03-posts.webp"
-tags: ["DIY", "主题色", "样式"]
+> 🏠 [Wiki 首页](Home) / **写作排版与定制** / `10 / 31`
+
+# 全站 DIY 视觉定制与主题色配置
+
+> 自定义主题色、字体、双境深浅样式、导航栏与布局细节的完整 DIY 手册。
+
+📂 **领域**：写作排版与定制 &nbsp;·&nbsp; 🏷️ **标签**：`#DIY` `#主题色` `#样式` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟
+
 ---
 
-## 四、全站 DIY 视觉定制手册
+## 1. 全站 DIY 视觉定制手册
 
 Quasar 将 80% 以上的品牌、色彩、导航与 SEO 配置集中在 `src/config.ts`，同时将液态毛玻璃与字体系统清晰解耦在 `src/layouts/BaseLayout.astro` 与 `src/islands/navbar/Navbar.astro`。无需重写复杂组件，按以下配方即可把站点改造成完全属于你的视觉风格。
 
@@ -184,3 +183,9 @@ export const SEO_CONFIG = {
 2. **运行时中间件直出（`src/middleware.ts`）**：对根目录 `.txt` / `.html` / `.xml` 的 `GET` / `HEAD` 请求进行前置拦截匹配，确保在动态 SSR 环境下同样稳定返回 `200 OK` 与 `X-Content-Type-Options: nosniff`。
 
 至此，你已经全面掌握了 Quasar v2.0.0 的起步部署、Cloudflare 边缘架构、文章创作与全站视觉 DIY。接下来可以根据兴趣按需探索 **音乐室（04）**、**云相册与灯箱（05）**、**时刻时间轴（06）** 与 **管理后台及安全体系（10–11）**。
+
+---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [LaTeX / KaTeX 公式](08-latex-katex-showcase) | [返回 Wiki 首页](Home) | [音乐室：架构与联动](10-music-room-architecture) |

@@ -1,26 +1,25 @@
----
-title: "音乐室：R2 音频托管、DIY 与排障"
-sidebarTitle: "音乐室：R2 与排障"
-subtitle: "使用 Cloudflare R2 托管音频并自动放行 CSP，附音乐室进阶 DIY 与常见问题排查。"
-description: "使用 Cloudflare R2 托管音频并自动放行 CSP，附音乐室进阶 DIY 与常见问题排查。"
-category: "核心板块图鉴"
-order: 12
-cover: "/images/wiki/04-music.webp"
-tags: ["音乐室", "R2", "DIY"]
+> 🏠 [Wiki 首页](Home) / **核心板块图鉴** / `13 / 31`
+
+# 音乐室：R2 音频托管、DIY 与排障
+
+> 使用 Cloudflare R2 托管音频并自动放行 CSP，附音乐室进阶 DIY 与常见问题排查。
+
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#音乐室` `#R2` `#DIY` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟
+
 ---
 
-## 9. Cloudflare R2 音频托管与 CSP 自动放行
+## 1. Cloudflare R2 音频托管与 CSP 自动放行
 
 单首无损 FLAC 动辄 30 ~ 60 MB，即便是 320kbps MP3 也有 8 ~ 12 MB，直接提交到 Git 仓库不仅会拖慢构建速度，还容易触发 Cloudflare Workers 静态资源体积限制。最佳实践是**全量音频托管至 Cloudflare R2**。
 
-### 9.1 自动化同步方案（推荐）
+### 1.1 自动化同步方案（推荐）
 
 1. 在 `.env` 与 Cloudflare 构建变量中配置 `PUBLIC_CDN_URL=https://cdn.example.com`（指向你绑定了自定义域名的 R2 存储桶，详见 **02 篇**）。
 2. 把音频、歌词与封面照常放在本地 `public/music/`，Markdown 中照常写站内相对路径 `/music/xxx.mp3`。
 3. 部署前运行 R2 同步脚本（`scripts/sync-r2.mjs`），脚本会自动将 `public/music/` 增量上传到 R2，并在构建阶段把资源路径无缝指向你的 R2 CDN 域名。
 4. 如果你使用 **Admin 后台媒体库** 直接上传音频到 R2，复制返回的 `https://cdn.example.com/music/...` 填入 `audioUrl` 即可。
 
-### 9.2 CORS 跨域配置（启用 Web Audio 鼓点脉动与 Canvas 取色的前提）
+### 1.2 CORS 跨域配置（启用 Web Audio 鼓点脉动与 Canvas 取色的前提）
 
 由于音乐室为 `<audio>` 和封面 `new Image()` 开启了 `crossOrigin = 'anonymous'`，请务必在 Cloudflare R2 存储桶的 **Settings → CORS Policy** 中添加以下规则，否则 Web Audio 频谱分析会被浏览器的同源策略静音或报错：
 
@@ -41,7 +40,7 @@ tags: ["音乐室", "R2", "DIY"]
 
 > **为什么必须暴露 `Content-Length`？** 音乐室的 `detectRealAudioSpecs()` 依靠 `HEAD` 响应里的 `Content-Length` 计算真实码率（kbps）；如果不配置 `ExposeHeaders`，跨域请求下前端将读不到文件大小，只能回退显示「高清 / 无损」而无法展示精确码率。
 
-### 9.3 Strict Nonce CSP 自动放行原理
+### 1.3 Strict Nonce CSP 自动放行原理
 
 你**无需**为了外链音频或封面手动去改写 CSP 响应头。`src/lib/csp-policy.ts` 内置了双层自动放行机制：
 
@@ -56,9 +55,9 @@ tags: ["音乐室", "R2", "DIY"]
 
 ---
 
-## 10. 进阶 DIY 定制指南
+## 2. 进阶 DIY 定制指南
 
-### 10.1 隐藏音乐室频道
+### 2.1 隐藏音乐室频道
 
 如果你的博客不需要音乐板块，打开 `src/config.ts`，从 `NAVBAR_CONFIG.navItems` 中删除音乐条目即可：
 
@@ -73,18 +72,18 @@ export const NAVBAR_CONFIG = {
 };
 ```
 
-### 10.2 定制默认黑胶 SVG 与个性化封面
+### 2.2 定制默认黑胶 SVG 与个性化封面
 
 - 当某首歌没有设置 `coverUrl` 且音频内无 ID3 封面时，引擎会使用 `src/islands/music/engine.js` 第 21 行的常量 `DEFAULT_VINYL_COVER`（一枚内置的暗黑红心黑胶 SVG）。你可以直接替换为自己的品牌色 SVG Data URI。
 - 推荐为每首歌准备 `600×600` 至 `1000×1000` 的正方形 WebP 或极简 SVG 封面（可参考 `public/music/event-horizon.svg` 的径向渐变几何风格，单文件仅 1.5 KB，秒开且在 12×12 Canvas 取色时能产出极具层次感的流体渐变）。
 
-### 10.3 调整歌词提前量与弹簧手感
+### 2.3 调整歌词提前量与弹簧手感
 
 如果你觉得蓝牙耳机延迟偏大，或更喜欢干脆利落的滚动手感，可以直接在 `src/islands/music/engine.js` 中微调两个位置：
 - **第 22 行**：`const LYRIC_OFFSET = 0.18;` —— 增大数值（如 `0.30`）会让歌词更早跳行，设为 `0` 则严格按时间戳触发。
 - **第 1138 ~ 1141 行**：调节 `staggerDelay`（默认 `0.044` 秒/行）和弹簧刚度 `stiffness`（默认 `190`）与阻尼 `damping`（默认 `25.0`），数值越大回弹越克制。
 
-### 10.4 低性能降级模式（`PerformanceGuard`）表现
+### 2.4 低性能降级模式（`PerformanceGuard`）表现
 
 当全站帧率守护检测到设备掉帧，或用户在顶栏手动点击性能图标切入静默模式（`html.perf-degraded` / `sessionStorage['quasar-perf'] = 'degraded'`）时，音乐室会监听 `quasar-perf-status` 事件并自动执行 4 项优雅降级：
 1. 暂停 4 个流体光斑的 GSAP 漂移补间（`pauseFluidAnimation()`），改用静态主色 `--degraded-dominant` 兜底；
@@ -94,7 +93,7 @@ export const NAVBAR_CONFIG = {
 
 ---
 
-## 11. 常见问题排查（Troubleshooting）
+## 3. 常见问题排查（Troubleshooting）
 
 | 现象 | 常见原因 | 排查与解决步骤 |
 | :--- | :--- | :--- |
@@ -104,3 +103,9 @@ export const NAVBAR_CONFIG = {
 | 音频可以播放，但音质徽章只显示 `FLAC • 无损`，没有显示具体 `kbps` | 目标音频服务器未在 CORS `ExposeHeaders` 中暴露 `Content-Length`，或禁用了 `HEAD` 方法 | 在 R2 CORS 策略中添加 `"AllowedMethods": ["GET", "HEAD"]` 与 `"ExposeHeaders": ["Content-Length"]`，并清空 `QuasarMusicDB` 中的 `specStore` 后重新播放 |
 | 在 `/admin` 中编辑歌词提示「外部域名歌词仅支持预览」 | `lyricUrl` 填写的是第三方站外链接，既不是 `/music/...` 相对路径，也不是当前绑定的 R2 公网域名 | 将 `.lrc` 文件迁入 `public/music/` 或上传到绑定的 R2 存储桶，刷新后即可解锁在线保存 |
 | 首次打开 `/music` 页面不会自动播放音乐 | 现代浏览器（Chrome / Safari / Firefox）严格执行 Autoplay Policy，禁止在无用户手势前自动发声 | 属于浏览器安全规范的预期行为。引擎中 `safePlayAudio()` 已捕获拒绝异常并回落为播放图标状态，用户点击任意播放键或从站内搜索点击切歌（具备用户手势上下文）即可正常发声 |
+
+---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [音乐室：曲库与歌词](11-music-content-and-lyrics) | [返回 Wiki 首页](Home) | [云端相册：接入与缓存](13-albums-google-photos) |

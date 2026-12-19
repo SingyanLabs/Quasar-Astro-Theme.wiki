@@ -1,17 +1,16 @@
----
-title: "多星归结 Relay 与友链头像 CSP 放行"
-sidebarTitle: "Relay 与头像 CSP"
-subtitle: "对比 Relay js 与 html 模式、自建随机串门池、友链外链头像自动 CSP 放行原理与排障。"
-description: "对比 Relay js 与 html 模式、自建随机串门池、友链外链头像自动 CSP 放行原理与排障。"
-category: "核心板块图鉴"
-order: 20
-cover: "/images/wiki/08-friends.webp"
-tags: ["Relay", "友链", "CSP"]
+> 🏠 [Wiki 首页](Home) / **核心板块图鉴** / `21 / 31`
+
+# 多星归结 Relay 与友链头像 CSP 放行
+
+> 对比 Relay js 与 html 模式、自建随机串门池、友链外链头像自动 CSP 放行原理与排障。
+
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#Relay` `#友链` `#CSP` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟
+
 ---
 
-## 4. 多星归结 Relay：`js` vs `html` 模式与自建随机串门池
+## 1. 多星归结 Relay：`js` vs `html` 模式与自建随机串门池
 
-### 4.1 开往（Travellings）`js` 模式与 `html` 模式深度对比
+### 1.1 开往（Travellings）`js` 模式与 `html` 模式深度对比
 
 | 对比维度 | `type: 'js'`（默认推荐） | `type: 'html'` |
 | :--- | :--- | :--- |
@@ -23,7 +22,7 @@ tags: ["Relay", "友链", "CSP"]
 
 > **关键源码细节**：在 `src/islands/friends/relay-engine.js` 第 16–20 行，Quasar 会主动读取当前页面上已注入的 `document.querySelector('script[nonce]')?.nonce`，并将其赋给动态创建的外部 `<script>` 标签。这意味着即便站点开启了最严格的 **Strict CSP（`strict-dynamic`）**，`/relay` 依然能够安全放行合法的接力脚本，而无需放宽全站 `script-src`。
 
-### 4.2 实战 DIY：如何搭建你自己的私有「星系随机串门池」？
+### 1.2 实战 DIY：如何搭建你自己的私有「星系随机串门池」？
 
 如果你不想依赖第三方「开往」，而是希望点击「随机串门」时，**只从你自己的友链列表（或指定圈子）中随机拜访一位好友**，只需 3 分钟就能零第三方依赖实现：
 
@@ -92,7 +91,7 @@ export const GET: APIRoute = async () => {
 
 ---
 
-## 5. 友链头像外链的 CSP 自动放行原理
+## 2. 友链头像外链的 CSP 自动放行原理
 
 在开启严格内容安全策略（Strict CSP）的博客里，友链页是最容易「全军覆没」的重灾区——20 位好友的头像可能分散在 GitHub、Gravatar、jsDelivr、Cloudflare R2、又拍云和各自独立域名下，手动逐一维护 `img-src` 白名单简直是一场噩梦。
 
@@ -114,7 +113,7 @@ Quasar v2.0.0 在 `src/lib/csp-policy.ts` 中彻底根治了这一痛点，构�
 
 ---
 
-## 6. 常见问题与排障清单（Troubleshooting）
+## 3. 常见问题与排障清单（Troubleshooting）
 
 | 现象 | 根因排查 | 解决方案 |
 | :--- | :--- | :--- |
@@ -124,3 +123,9 @@ Quasar v2.0.0 在 `src/lib/csp-policy.ts` 中彻底根治了这一痛点，构�
 | **外链守卫弹窗里的迷你 3D 地球没有显示** | 1) 站点通过特性开关禁用了 `enableDynamicEarth`；2) 浏览器禁用了 WebGL 或硬件加速；3) 弹窗在 `earth/engine.js` 加载完成前就被关闭 | 检查 `Earth.astro` 的 `enableDynamicEarth` 状态；打开控制台确认无 WebGL 上下文创建失败报错 |
 | **一键复制本站信息按钮点击后没反应** | 在非 HTTPS 的局域网 IP（如 `http://192.168.1.5:4321`）下访问时，浏览器会禁用 `navigator.clipboard` 安全上下文 API | 本地调试请使用 `http://localhost:4321`，线上部署务必开启 HTTPS（Cloudflare 默认全站 HTTPS） |
 | **新增友链后，全站搜索里搜不到该好友** | 这是**刻意设计**：`src/islands/navbar/search/index-builder.js` 第 31 行与第 58 行显式过滤了 `collection === 'friends'`，避免友链条目污染正文搜索结果 | 若确需让友链可被搜索，可按需修改 `index-builder.js` 的排除条件 |
+
+---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [友链与出站拦截](19-friends-and-external-guard) | [返回 Wiki 首页](Home) | [关于页与 3D 地球](21-about-and-3d-earth) |

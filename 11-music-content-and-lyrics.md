@@ -1,19 +1,18 @@
----
-title: "音乐室：曲库写法、LRC 歌词与示范曲"
-sidebarTitle: "音乐室：曲库与歌词"
-subtitle: "src/content/music/*.md 实战模板、同步 LRC 歌词格式规范、内置 CC0 示范曲与在线歌词编辑。"
-description: "src/content/music/*.md 实战模板、同步 LRC 歌词格式规范、内置 CC0 示范曲与在线歌词编辑。"
-category: "核心板块图鉴"
-order: 11
-cover: "/images/wiki/04-music.webp"
-tags: ["音乐室", "LRC", "歌词"]
+> 🏠 [Wiki 首页](Home) / **核心板块图鉴** / `12 / 31`
+
+# 音乐室：曲库写法、LRC 歌词与示范曲
+
+> src/content/music/*.md 实战模板、同步 LRC 歌词格式规范、内置 CC0 示范曲与在线歌词编辑。
+
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#音乐室` `#LRC` `#歌词` &nbsp;·&nbsp; ⏱️ **阅读**：约 4 分钟
+
 ---
 
-## 5. `src/content/music/*.md` 完整写法与实战模板
+## 1. `src/content/music/*.md` 完整写法与实战模板
 
 每一首曲目都是 `src/content/music/` 目录下的一个独立 Markdown 文件（无需正文内容，全靠 Frontmatter 描述）。默认歌单顺序由文件名按字典序决定，强烈建议使用 `01-`、`02-`、`03-` 两位数前缀。
 
-### 5.1 Frontmatter 字段规范表
+### 1.1 Frontmatter 字段规范表
 
 | 字段名 | 类型 | 是否必填 | 作用与回退行为 |
 | :--- | :--- | :---: | :--- |
@@ -24,7 +23,7 @@ tags: ["音乐室", "LRC", "歌词"]
 | `lyricUrl` | `string` | 可选 | 同步歌词 `.lrc` 文件路径或 HTTPS 链接。留空则歌词面板居中展示「純音樂」 |
 | `coverUrl` | `string` | 可选 | 正方形专辑封面路径或外链（支持 WebP / JPG / PNG / SVG）。留空时尝试读取音频内嵌 ID3 封面，若仍无则自动展示内置红心黑胶 SVG（`DEFAULT_VINYL_COVER`） |
 
-### 5.2 四种常见场景的复制即用模板
+### 1.2 四种常见场景的复制即用模板
 
 #### 模板 A：站内静态音频 + 同步歌词 + 矢量封面（标准写法）
 
@@ -88,11 +87,11 @@ coverUrl: ""
 
 ---
 
-## 6. `.lrc` 同步歌词格式规范与制作技巧
+## 2. `.lrc` 同步歌词格式规范与制作技巧
 
 Quasar 的歌词解析器（`parseLrc`）采用标准正则 `/\[(\d{2}):(\d{2})\.(\d{2,3})\]/`，兼容 2 位百分秒（`.xx`）和 3 位毫秒（`.xxx`）两种时间精度，并会自动按时间升序排列。
 
-### 6.1 标准 `.lrc` 文件示范
+### 2.1 标准 `.lrc` 文件示范
 
 将文件保存为 **UTF-8（无 BOM）** 编码，例如 `public/music/event-horizon.lrc`：
 
@@ -108,7 +107,7 @@ Quasar 的歌词解析器（`parseLrc`）采用标准正则 `/\[(\d{2}):(\d{2})\
 [00:29.50]Event Horizon · Royalty-Free CC0 Demo Track for Quasar 2.0 RC
 ```
 
-### 6.2 编写与排错要点
+### 2.2 编写与排错要点
 
 1. **避免同一行写多个时间戳**：当前解析器每行使用 `timeReg.exec(line)` 提取首个时间戳（如 `[00:12.40]`）。如果从网上下载的压缩版 LRC 出现 `[00:12.40][01:28.10]副歌歌词`，请先将其拆成两行独立时间戳，否则第二遍副歌时不会高亮。
 2. **元数据标签自动忽略**：`[ti:...]`、`[ar:...]`、`[al:...]`、`[by:...]` 等元信息行不匹配数字时间戳，会被解析器安全跳过，不会误渲染到歌词流中。
@@ -117,7 +116,7 @@ Quasar 的歌词解析器（`parseLrc`）采用标准正则 `/\[(\d{2}):(\d{2})\
 
 ---
 
-## 7. 开箱即用的 3 首 CC0 内置示范曲库
+## 3. 开箱即用的 3 首 CC0 内置示范曲库
 
 克隆 Quasar 仓库后，你无需寻找任何素材即可直接体验完整的音乐室功能。仓库在 `src/content/music/` 与 `public/music/` 下内置了 3 首 **CC0（无版权公有领域）** 宇宙氛围原创音轨，配套极简矢量 SVG 封面与同步歌词：
 
@@ -131,11 +130,11 @@ Quasar 的歌词解析器（`parseLrc`）采用标准正则 `/\[(\d{2}):(\d{2})\
 
 ---
 
-## 8. `/api/admin/lyrics` 后台歌词在线编辑助手
+## 4. `/api/admin/lyrics` 后台歌词在线编辑助手
 
 在浏览器登录 `/admin/content` 编辑 `music` 集合条目时，无需切回本地编辑器修改 `.lrc` 文件——后台内置的歌词编辑器直接对接 `src/pages/api/admin/lyrics.ts`（需通过 `requireAdminSession` 管理员鉴权）。
 
-### 8.1 四种后端存储的自动路由机制
+### 4.1 四种后端存储的自动路由机制
 
 | `lyricUrl` 形态 | `GET /api/admin/lyrics?url=...` | `PUT /api/admin/lyrics` | 写入权限与细节 |
 | :--- | :--- | :--- | :--- |
@@ -147,3 +146,7 @@ Quasar 的歌词解析器（`parseLrc`）采用标准正则 `/\[(\d{2}):(\d{2})\
 > **安全提醒**：`lyrics.ts` 严格限制了文件扩展名（仅允许 `.lrc` 与 `.txt`）并锁定 `public/` 根目录边界；所有外部链接拉取前都会经过 `isSafeExternalHttpUrl` 拦截私有网段与回环地址。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [音乐室：架构与联动](10-music-room-architecture) | [返回 Wiki 首页](Home) | [音乐室：R2 与排障](12-music-r2-and-diy) |

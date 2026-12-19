@@ -1,17 +1,16 @@
----
-title: "CSP 指令速查、CLI 工具与违规排障"
-sidebarTitle: "CSP 速查与排障"
-subtitle: "七大 CSP 指令与主流第三方插件放行配方、pnpm csp 命令行管理与 DevTools 排障实战。"
-description: "七大 CSP 指令与主流第三方插件放行配方、pnpm csp 命令行管理与 DevTools 排障实战。"
-category: "后台与安全内核"
-order: 27
-cover: "/images/wiki/11-csp.webp"
-tags: ["CSP", "CLI", "排障"]
+> 🏠 [Wiki 首页](Home) / **后台与安全内核** / `28 / 31`
+
+# CSP 指令速查、CLI 工具与违规排障
+
+> 七大 CSP 指令与主流第三方插件放行配方、pnpm csp 命令行管理与 DevTools 排障实战。
+
+📂 **领域**：后台与安全内核 &nbsp;·&nbsp; 🏷️ **标签**：`#CSP` `#CLI` `#排障` &nbsp;·&nbsp; ⏱️ **阅读**：约 8 分钟
+
 ---
 
-## 3. 七大 CSP 指令速查与主流第三方插件放行配方
+## 1. 七大 CSP 指令速查与主流第三方插件放行配方
 
-### 3.1 7 大可配置指令详解
+### 1.1 7 大可配置指令详解
 
 `ALL_CSP_DIRECTIVES` 定义了全部 7 个面向用户开放的细粒度指令简写（除此之外，`object-src 'none'`、`base-uri 'self'`、`form-action 'self'`、`frame-ancestors 'self'`、`worker-src 'self' blob:`、`manifest-src 'self'` 由引擎硬编码锁死以保证安全底线）：
 
@@ -25,7 +24,7 @@ tags: ["CSP", "CLI", "排障"]
 | `font` | `font-src` | `'self' data:` | 第三方 CDN 托管的 `.woff2` / `.ttf` 字体文件（如自建字体 CDN、阿里/霞鹜文楷外部 CDN） |
 | `frame` | `frame-src` | `'self'` | 页面内嵌的 `<iframe>`（Giscus 评论框、Bilibili / YouTube 视频播放器、CodePen / Figma 嵌入卡片） |
 
-### 3.2 主流第三方服务一键复制放行配方表
+### 1.2 主流第三方服务一键复制放行配方表
 
 以下是博客最常集成的第三方服务最小权限放行配方（遵循**最小权限原则**，绝不给只需要 `img` 的域名开放 `script`），可直接复制命令在终端运行：
 
@@ -44,11 +43,11 @@ tags: ["CSP", "CLI", "排障"]
 
 ---
 
-## 4. `pnpm csp` 命令行工具与 `/admin/security` 实时管理实战
+## 2. `pnpm csp` 命令行工具与 `/admin/security` 实时管理实战
 
 Quasar 为不同使用习惯的站长提供了**本地 CLI + 线上可视化后台**两套完全互通的白名单管理方式。
 
-### 4.1 本地命令行与交互式向导（`scripts/csp-policy.mjs`）
+### 2.1 本地命令行与交互式向导（`scripts/csp-policy.mjs`）
 
 `pnpm csp` 不仅会修改 `src/lib/csp-defaults.json`，还会自动调用 `writeCspPolicyAndHeaders()` 同步更新 `public/_headers` 中 `/*` 段落的静态兜底 `Content-Security-Policy` 响应头，并自动读取 `.env` 中的 `PUBLIC_CDN_URL` / `R2_PUBLIC_BASE_URL` 合并展示。
 
@@ -99,7 +98,7 @@ pnpm csp -- --sync
 
 提交 `src/lib/csp-defaults.json` 与 `public/_headers` 到 Git 仓库并重新部署后，这套默认基线就会随代码版本永久生效。
 
-### 4.2 线上热更新：`/admin/security` 实时白名单管理
+### 2.2 线上热更新：`/admin/security` 实时白名单管理
 
 如果博客已经部署在 Cloudflare Workers 上，突然发现某个新加的外链组件被拦截，**不需要改代码、不需要重新构建部署**，直接在线热修复：
 
@@ -113,7 +112,7 @@ pnpm csp -- --sync
    - **Cloudflare Workers 环境**：写入 KV 键 `admin:security:csp:v1`，并立刻刷新当前 Worker 实例的内存缓存 `cachedPolicy`。
    - **本地 Node 环境**：除了写入本地 KV，服务端还会自动同步落盘更新 `src/lib/csp-defaults.json` 与 `public/_headers`（返回 `syncedFiles: true`），并记录一条 `csp.update` 审计事件。
 
-### 4.3 深度解析：Cloudflare KV 最终一致性保护机制
+### 2.3 深度解析：Cloudflare KV 最终一致性保护机制
 
 熟悉 Cloudflare KV 的开发者都知道，KV 是全球分布式**最终一致性（Eventual Consistency）**存储：当你在 `/admin/security` 保存新白名单写入 KV 后，虽然当前处理请求的边缘节点立刻更新了内存缓存，但如果你紧接着在 1~60 秒内立刻刷新后台页面，请求被路由到邻近的另一个边缘 POP 节点时，可能还会读到旧的 KV 缓存副本。
 
@@ -124,7 +123,7 @@ Quasar 在前后端协同做了三层一致性保护：
 
 ---
 
-## 5. Chrome DevTools CSP 违规排障实战手册
+## 3. Chrome DevTools CSP 违规排障实战手册
 
 当你发现某个外链图片裂图、评论框一片空白、或者第三方统计没有数据时，不要盲目切到 `relaxed` 模式！按下面 5 步标准排障流程，通常 2 分钟就能精准定位并最小权限修复。
 
@@ -177,3 +176,9 @@ because it violates the following Content Security Policy directive:
 白名单生效后，刷新页面确认 Console 零 CSP 报错、Network 零 `(blocked:csp)`，并且可以顺手在以下工具验证你的站点安全基线：
 - 在终端用 `curl -sI https://blog.example.com/ | grep -iE 'content-security-policy|strict-transport|x-frame|permissions'` 检查响应头是否完整、且连续两次请求返回的 `'nonce-...'` 值**完全不同**（证明每请求加密随机 Nonce 正常生效）。
 - 在 Mozilla HTTP Observatory 或 SecurityHeaders.com 扫描站点，验证默认 Strict Nonce CSP 下的高分安全评级。
+
+---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [CSP 架构与自动放行](26-csp-architecture-and-autoflow) | [返回 Wiki 首页](Home) | [孤岛调度与 MCP](28-island-scheduler-and-mcp) |

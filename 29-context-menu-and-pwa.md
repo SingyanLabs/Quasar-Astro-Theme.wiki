@@ -1,19 +1,18 @@
----
-title: "液态右键菜单、零依赖 PWA 与离线拾星"
-sidebarTitle: "右键菜单与 PWA"
-subtitle: "全局液态毛玻璃右键菜单 DIY 扩展、manifest + sw.js 零依赖 PWA 与 /offline 引力拾星游戏。"
-description: "全局液态毛玻璃右键菜单 DIY 扩展、manifest + sw.js 零依赖 PWA 与 /offline 引力拾星游戏。"
-category: "底层架构与生态"
-order: 29
-cover: "/images/wiki/12-ecosystem.webp"
-tags: ["右键菜单", "PWA", "离线游戏"]
+> 🏠 [Wiki 首页](Home) / **底层架构与生态** / `30 / 31`
+
+# 液态右键菜单、零依赖 PWA 与离线拾星
+
+> 全局液态毛玻璃右键菜单 DIY 扩展、manifest + sw.js 零依赖 PWA 与 /offline 引力拾星游戏。
+
+📂 **领域**：底层架构与生态 &nbsp;·&nbsp; 🏷️ **标签**：`#右键菜单` `#PWA` `#离线游戏` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟
+
 ---
 
-## 3. 全局液态毛玻璃右键菜单（`src/islands/context-menu/`）与 DIY 扩展
+## 1. 全局液态毛玻璃右键菜单（`src/islands/context-menu/`）与 DIY 扩展
 
 在桌面端任意页面空白处、文字、链接或图片上点击鼠标右键，Quasar 会弹出与黑曜石主题浑然一体的**液态毛玻璃上下文菜单**。
 
-### 3.1 架构巧思与交互特性
+### 1.1 架构巧思与交互特性
 
 - **首次右键零负担按需加载（`ContextMenu.astro`）**：首屏不加载菜单 JS 与样式！只有当用户第一次触发 `contextmenu` 事件时，才并行注入 `/styles/context-menu.css` 并动态 `import('./engine.js')`。
 - **捕获阶段监听 + 原生菜单随时逃生**：
@@ -30,7 +29,7 @@ tags: ["右键菜单", "PWA", "离线游戏"]
   4. **探索与系统区**：全局搜索（`⌘K`）、**随机漫游本站**（读取 `/search-index.json` 随机抽取非当前页并由 Astro `navigate()` 软跳转）、切换深浅色模式、切换效能降级模式、全屏沉浸浏览。
   5. **快捷直达与分享区**：6 大频道胶囊（首页/文章/语阁/时刻/音乐/相册）、复制当前页链接、**复制 Markdown 引用**（`[标题](URL)`）、打印/导出 PDF、订阅 RSS 源。
 
-### 3.2 DIY 实战：给右键菜单添加自定义菜单项
+### 1.2 DIY 实战：给右键菜单添加自定义菜单项
 
 打开 `src/islands/context-menu/engine.js`，只需两步即可加入你自己的高频动作（例如「一键前往 LABs 灵感工坊」或「复制纯文本标题」）：
 
@@ -58,17 +57,17 @@ tags: ["右键菜单", "PWA", "离线游戏"]
 
 ---
 
-## 4. 零依赖 PWA（`manifest.json` + `sw.js`）与 `/offline` 引力拾星小游戏
+## 2. 零依赖 PWA（`manifest.json` + `sw.js`）与 `/offline` 引力拾星小游戏
 
 Quasar 没有引入庞大且容易与 Astro ViewTransitions 冲突的 Workbox / 第三方 PWA 插件，而是手写了一套不足 260 行、逻辑极其透明的原生 PWA 体系。
 
-### 4.1 应用清单（`public/manifest.json`）
+### 2.1 应用清单（`public/manifest.json`）
 
 - 采用 `"display": "standalone"` 独立窗口模式，桌面端 Chrome/Edge 与手机端 Safari/Android 均可一键「添加到主屏幕」获得类原生 App 体验。
 - 预置 4 个图标规格（`pwa-192.png` 与 `pwa-512.png`，均同时声明 `any` 与 `maskable` 适配 Android 自适应圆角图标）以及 4 个长按图标快捷方式（`shortcuts`：文章 `/posts`、语阁 `/notes`、时刻 `/moments`、友链 `/friends`）。
 - 建议建站时将 `name`、`short_name`、`description`、`theme_color` 修改为与你 `src/config.ts` 一致的站点品牌信息。
 
-### 4.2 Service Worker 缓存策略全解（`public/sw.js`）
+### 2.2 Service Worker 缓存策略全解（`public/sw.js`）
 
 `public/sw.js` 在 `public/_headers` 中被强制配置为 `Cache-Control: public, max-age=0, must-revalidate`，确保浏览器每次访问都能第一时间探测到新版 SW。
 
@@ -96,7 +95,7 @@ const CACHE_VERSION = 'quasar-pwa-v6'; // 原为 quasar-pwa-v5
 
 部署上线后，新访客与回访用户的浏览器会在后台下载新版 `sw.js`，通过 `self.skipWaiting()` + `self.clients.claim()` 立即激活，并在 `activate` 钩子中自动清空 `v5` 旧缓存桶。
 
-### 4.3 断网彩蛋：`/offline` 引力拾星（Orbital Drift）与 36 扇区 AI 领航
+### 2.3 断网彩蛋：`/offline` 引力拾星（Orbital Drift）与 36 扇区 AI 领航
 
 即使你现在网络畅通，也可以直接在浏览器地址栏访问 `/offline` 试玩这颗内置彩蛋（源码位于 `src/pages/offline.astro`）：
 
@@ -106,3 +105,7 @@ const CACHE_VERSION = 'quasar-pwa-v6'; // 原为 quasar-pwa-v5
   - 算法将 360° 环形轨道等分为 **`SECTORS = 36`** 个离散扇区（每扇区 10°），在每一帧实时预测所有即将过轨的赤红陨尘（`hazards`）与星光（`stars`）的到达时间（`eta`）与落点角度（`predAngle`），按安全裕度 `SAFE_MARGIN = ARC_HALF + 0.34` 强力排斥所有危险扇区，在绝对安全的扇区中寻找引力收益最高的最优角度平滑巡航。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [孤岛调度与 MCP](28-island-scheduler-and-mcp) | [返回 Wiki 首页](Home) | [异常页与兼容合规](30-error-pages-and-compat) |

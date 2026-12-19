@@ -1,12 +1,11 @@
----
-title: "星空语阁：文学沙龙架构与卷页算法"
-sidebarTitle: "语阁：架构与算法"
-subtitle: "摘录与短句沙龙的整体架构、src/content/notes/*.md 字段规范与 FLIP 卷页交互机制。"
-description: "摘录与短句沙龙的整体架构、src/content/notes/*.md 字段规范与 FLIP 卷页交互机制。"
-category: "核心板块图鉴"
-order: 17
-cover: "/images/wiki/07-notes.webp"
-tags: ["语阁", "摘录", "FLIP"]
+> 🏠 [Wiki 首页](Home) / **核心板块图鉴** / `18 / 31`
+
+# 星空语阁：文学沙龙架构与卷页算法
+
+> 摘录与短句沙龙的整体架构、src/content/notes/*.md 字段规范与 FLIP 卷页交互机制。
+
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#语阁` `#摘录` `#FLIP` &nbsp;·&nbsp; ⏱️ **阅读**：约 11 分钟
+
 ---
 
 如果说「文章（Posts）」是沉淀体系化长文的书架，「时刻（Moments）」是记录当下碎片的胶片流，那么 **语阁（Notes）** 就是 Quasar 为文字爱好者打造的一座**星空纸媒书房**。它专门用来安放那些曾经击中过你的书摘、歌词、电影对白、诗句与三言两语的批注。
@@ -226,3 +225,7 @@ shuffleListItems = () => {
 - **降级与减少动态效果模式**：当 `html.perf-degraded` 存在或系统开启 `prefers-reduced-motion: reduce` 时，`isDegraded()` 返回 `true`，卷页跳过 GSAP 动画直接一步到位开合，确保低性能设备与晕动症用户同样拥有干脆利落的阅读体验。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [时刻：SEO 与 DIY](16-moments-seo-r2-and-diy) | [返回 Wiki 首页](Home) | [语阁：SEO 与定制](18-notes-seo-and-diy) |

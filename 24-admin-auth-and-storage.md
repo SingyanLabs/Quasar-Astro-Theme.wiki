@@ -1,15 +1,14 @@
----
-title: "Admin 后台：五种登录鉴权与云端写入"
-sidebarTitle: "五种鉴权与存储写入"
-subtitle: "Passkey、TOTP、OAuth 等五种登录鉴权实操，以及 GitHub Fine-grained PAT、KV 与 R2 写入绑定。"
-description: "Passkey、TOTP、OAuth 等五种登录鉴权实操，以及 GitHub Fine-grained PAT、KV 与 R2 写入绑定。"
-category: "后台与安全内核"
-order: 24
-cover: "/images/wiki/10-admin.webp"
-tags: ["鉴权", "GitHub PAT", "Admin"]
+> 🏠 [Wiki 首页](Home) / **后台与安全内核** / `25 / 31`
+
+# Admin 后台：五种登录鉴权与云端写入
+
+> Passkey、TOTP、OAuth 等五种登录鉴权实操，以及 GitHub Fine-grained PAT、KV 与 R2 写入绑定。
+
+📂 **领域**：后台与安全内核 &nbsp;·&nbsp; 🏷️ **标签**：`#鉴权` `#GitHub PAT` `#Admin` &nbsp;·&nbsp; ⏱️ **阅读**：约 9 分钟
+
 ---
 
-## 3. 五种登录鉴权方式全套实操教程
+## 1. 五种登录鉴权方式全套实操教程
 
 Quasar `/admin` 支持 **5 种身份认证方式**，它们既可以循序渐进叠加，也可以在生产环境按需组合。
 
@@ -21,7 +20,7 @@ Quasar `/admin` 支持 **5 种身份认证方式**，它们既可以循序渐进
 | **4** | **Google 一键免密登录** | `GOOGLE_OAUTH_CLIENT_ID`、`ADMIN_GOOGLE_EMAILS` | 跨设备/新电脑免输密码，仅放行白名单已验证邮箱 |
 | **5** | **Cloudflare Access Zero Trust** | `CF_ACCESS_TEAM_DOMAIN`、`CF_ACCESS_AUD` + CF Zero Trust 策略 | 边缘零信任前置闸机，未过身份验证的流量甚至碰不到 Worker 代码 |
 
-### 3.1 方式一：PBKDF2 密码登录（必选基线）
+### 1.1 方式一：PBKDF2 密码登录（必选基线）
 
 只要配置了 `ADMIN_PASSWORD_HASH`（且 `QUASAR_ENABLE_ADMIN` 不为 `false`），`resolveAdminRuntime` 就会将 `runtime.enabled` 置为 `true`。
 
@@ -31,14 +30,14 @@ Quasar `/admin` 支持 **5 种身份认证方式**，它们既可以循序渐进
 3. **恒定时间密码校验**：调用 `AdminCrypto.verifyPassword` 派生 PBKDF2-SHA256 哈希并以 `timingSafeEqualBytes` 逐字节异或比对。
 4. **签发 7 天无状态会话**：校验通过后清空该 IP 的限流计数，调用 `createSessionToken` 签发格式为 `<base64url(payload)>.<base64url(HMAC-SHA256)>` 的令牌（载荷包含 `sub: "admin"`、`iat`、`exp = iat + 604800` 及 128-bit 随机 `jti`），通过 `Set-Cookie` 写入 `__Host-quasar_admin_session`。
 
-### 3.2 方式二：TOTP 6 位动态码双重验证
+### 1.2 方式二：TOTP 6 位动态码双重验证
 
 配置 `ADMIN_TOTP_SECRET` 后，`runtime.totpRequired` 自动变为 `true`，登录界面会自动展开 6 位验证码输入框。
 
 - **标准兼容**：严格遵循 RFC 6238（HMAC-SHA1、6 位数字、30 秒步长），容忍 `[-1, 0, +1]` 共 3 个时间窗口（±30 秒时钟偏差）。
 - **防重放保护（`consumeTotpCode`）**：这是普通博客常忽略的高级防护——即使攻击者窃听了你刚刚提交的 6 位动态码，在同一个 30 秒周期内也无法二次复用。服务端会将 `SHA-256("<stepBucket>:<code>")` 写入 KV 键 `admin:security:totp_used:<hash>`（TTL 120 秒），重复提交会直接返回 `401` 并记录 `TOTP_REPLAY` 阻断事件。
 
-### 3.3 方式三：Passkey 通行密钥与硬件安全密钥（WebAuthn）
+### 1.3 方式三：Passkey 通行密钥与硬件安全密钥（WebAuthn）
 
 Quasar 的 `/api/admin/webauthn` 端点**完全基于原生 Web Crypto API 手写实现**，不依赖任何沉重的第三方 FIDO2 库，完美运行在 Cloudflare Workers 边缘节点。
 
@@ -57,7 +56,7 @@ Quasar 的 `/api/admin/webauthn` 端点**完全基于原生 Web Crypto API 手�
 5. 服务端会验证 5 分钟有效期的 HMAC-SHA256 签名 Challenge 令牌、提取 SPKI DER 格式公钥（支持 **ES256 `-7`** 椭圆曲线 P-256 与 **RS256 `-257`** RSA 算法），并将元数据存入 KV。
 6. **后续免密登录**：下次访问 `/admin` 时，登录页会自动检测到已绑定的 Passkey / 安全密钥并展示免密登录按钮。点击后完成一次指纹/面容验证，后端自动执行 ASN.1 DER 到 IEEE P1363 签名格式转换与 `crypto.subtle.verify` 验签，通过后直接签发 7 天管理员会话（绕过手动输入密码与 TOTP）。
 
-### 3.4 方式四：Google OAuth 一键免密登录
+### 1.4 方式四：Google OAuth 一键免密登录
 
 接入 Google Identity Services（GIS）后，你在已登录 Chrome 谷歌账号的设备上访问 `/admin`，即可直接点击「使用 Google 账号登录」。服务端 `/api/admin/google-auth` **绝不轻信前端传来的邮箱字段**，而是严格遵循「先拉取 Google 官方 JWKS 验签 RS256，再校验 `iss` / `aud` / `exp` / `nbf` / `iat` / `email_verified`，最后比对白名单邮箱」的零信任流程。
 
@@ -93,7 +92,7 @@ Quasar 的 `/api/admin/webauthn` 端点**完全基于原生 Web Crypto API 手�
 
 > **关于后台 CSP 自动放行**：你完全不用手动为 Google 登录改 CSP！在 `AdminGuard.res` 的 `buildAdminCspHeader` 中，一旦检测到 `googleAuthEnabled === true`，会自动向 `/admin` 的 CSP 精准注入 `https://accounts.google.com/gsi/client`（script）、`https://accounts.google.com/gsi/style`（style）与 `https://accounts.google.com/gsi/`（connect / frame）；未开启时则完全不放行，保持最小攻击面。
 
-### 3.5 方式五：Cloudflare Access Zero Trust 边缘前置零信任
+### 1.5 方式五：Cloudflare Access Zero Trust 边缘前置零信任
 
 如果你希望给 `/admin` 加上一道「企业级外层护城河」——让未授权访问者连登录表单和 Worker 代码都完全碰不到，可以在 Cloudflare 边缘层部署 **Cloudflare Access（Zero Trust）**。
 
@@ -125,11 +124,11 @@ Quasar 的 `/api/admin/webauthn` 端点**完全基于原生 Web Crypto API 手�
 
 ---
 
-## 4. 在线写入与存储绑定：GitHub Fine-grained PAT、KV 与 R2
+## 2. 在线写入与存储绑定：GitHub Fine-grained PAT、KV 与 R2
 
 `/admin` 的内容和媒体读写采用**双模自适应架构**，在本地开发和云端无服务器环境中无缝切换。
 
-### 4.1 双模内容存储判定逻辑（`src/lib/admin-storage.ts`）
+### 2.1 双模内容存储判定逻辑（`src/lib/admin-storage.ts`）
 
 `resolveAdminRuntime` 的判定规则非常直白：
 
@@ -140,7 +139,7 @@ const storageMode: 'github' | 'local' = githubToken && githubRepo ? 'github' : '
 - **Local 本地磁盘模式**：未配置 `GITHUB_TOKEN` / `GITHUB_REPO` 时，直接通过 `node:fs/promises` 读写项目根目录下的 `src/content/<collection>/*.md` 与 `src/config.ts`（并做 `full.startsWith(root)` 路径逃逸防线校验）。适合本地 `pnpm dev` 或 VPS Node 自托管部署。
 - **GitHub 原子提交模式**（Cloudflare Workers 线上必选）：由于 Cloudflare Workers 没有可写本地文件系统，配置 `GITHUB_TOKEN` + `GITHUB_REPO` + `GITHUB_BRANCH` 后，每次在 `/admin` 点击保存或删除，都会通过 `AdminGitHub.res` 调用 GitHub Contents API 自动完成 Base64 编码与 Git Commit；提交推送到仓库后，Cloudflare Workers Builds / Git 集成即可自动触发增量构建上线。
 
-### 4.2 创建最小权限 GitHub Fine-grained Personal Access Token
+### 2.2 创建最小权限 GitHub Fine-grained Personal Access Token
 
 **强烈建议**使用 GitHub 新一代 **Fine-grained PAT**，绝不要使用拥有全账号所有仓库读写权限的 Classic Token！按以下步骤精确授权：
 
@@ -162,7 +161,7 @@ const storageMode: 'github' | 'local' = githubToken && githubRepo ? 'github' : '
 | `GITHUB_REPO` | Text | `your-username/your-blog-repo` | `owner/repo` 格式，不含 `https://github.com/` |
 | `GITHUB_BRANCH` | Text | `main` | 可选，默认为 `main` |
 
-### 4.3 KV `SESSION` 命名空间绑定
+### 2.3 KV `SESSION` 命名空间绑定
 
 Cloudflare KV 是 `/admin` 开启高级安全与运维能力的底座，以下功能均依赖 KV：
 - 分布式防爆破登录限流（`admin:rl:<ip>`）
@@ -182,7 +181,7 @@ id = "<你的_KV_Namespace_ID>"
 
 也可以直接在 Cloudflare Dashboard → Worker → **Settings → Bindings → Add → KV namespace** 中将变量名设为 `SESSION` 并指向你的命名空间。
 
-### 4.4 R2 `MEDIA_BUCKET` 对象存储绑定与 `PUBLIC_CDN_URL`
+### 2.4 R2 `MEDIA_BUCKET` 对象存储绑定与 `PUBLIC_CDN_URL`
 
 媒体库（`/api/admin/media`）同样支持双模：
 - 在 Cloudflare Workers 上，检测到 R2 绑定后自动切换为 `mediaBackend = 'r2'`。`resolveR2FromEnv` 会按顺序自动识别名为 `MEDIA_BUCKET`、`R2`、`BUCKET`、`R2_BUCKET`、`ASSETS_BUCKET`、`MEDIA` 的绑定（推荐标准命名 **`MEDIA_BUCKET`**）。
@@ -202,3 +201,7 @@ PUBLIC_CDN_URL = "https://cdn.example.com"
 > 配置 `PUBLIC_CDN_URL` 后，不仅媒体库上传成功后会自动返回 `https://cdn.example.com/<key>` 直链，全站 CSP 引擎还会自动将该域名置顶放行至 `img-src`、`media-src`、`connect-src`（详见第 11 章）。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [Admin 架构与 TOTP](23-admin-architecture-and-totp) | [返回 Wiki 首页](Home) | [工作台与零暴露关闭](25-admin-workbench-and-disable) |

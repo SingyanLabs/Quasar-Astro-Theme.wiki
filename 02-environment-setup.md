@@ -1,15 +1,14 @@
----
-title: "环境准备：Node.js 与 pnpm 工作区"
-sidebarTitle: "环境准备与 pnpm"
-subtitle: "配置 Node.js 版本约束、.node-version 与 pnpm-workspace.yaml 的快速准备指南。"
-description: "配置 Node.js 版本约束、.node-version 与 pnpm-workspace.yaml 的快速准备指南。"
-category: "入门与环境"
-order: 2
-cover: "/images/wiki/01-quickstart.webp"
-tags: ["Node", "pnpm", "环境准备"]
+> 🏠 [Wiki 首页](Home) / **入门与环境** / `02 / 31`
+
+# 环境准备：Node.js 与 pnpm 工作区
+
+> 配置 Node.js 版本约束、.node-version 与 pnpm-workspace.yaml 的快速准备指南。
+
+📂 **领域**：入门与环境 &nbsp;·&nbsp; 🏷️ **标签**：`#Node` `#pnpm` `#环境准备` &nbsp;·&nbsp; ⏱️ **阅读**：约 3 分钟
+
 ---
 
-## 二、环境准备：Node 26、`.node-version` 与 `pnpm-workspace.yaml`
+## 1. 环境准备：Node 26、`.node-version` 与 `pnpm-workspace.yaml`
 
 在执行任何安装命令之前，请先确认你的本地与 CI 运行时满足以下硬性要求。
 
@@ -120,3 +119,7 @@ pnpm dev
 脚本会先执行 `rescript build` 编译安全内核，随后启动 `astro dev`（默认监听 `http://localhost:4321`）。在开发模式下，`astro.config.mjs` 会自动启用 `@astrojs/node` 适配器，运行时默认回落至 `node-memory`（零依赖内存加速型），无需任何 Cloudflare 账号或数据库即可体验全站 100% 功能。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [技术栈与孤岛架构](01-architecture-overview) | [返回 Wiki 首页](Home) | [5 种运行部署模式](02b-five-deployment-modes) |

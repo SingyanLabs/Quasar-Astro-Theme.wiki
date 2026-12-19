@@ -1,15 +1,14 @@
----
-title: "Setup 交互配置向导与常见排障"
-sidebarTitle: "Setup 向导与排障"
-subtitle: "使用 TUI / GUI 双引擎配置向导快速初始化站点，附常见安装与启动故障排查表。"
-description: "使用 TUI / GUI 双引擎配置向导快速初始化站点，附常见安装与启动故障排查表。"
-category: "入门与环境"
-order: 3
-cover: "/images/wiki/01-quickstart.webp"
-tags: ["Setup", "向导", "排障"]
+> 🏠 [Wiki 首页](Home) / **入门与环境** / `04 / 31`
+
+# Setup 交互配置向导与常见排障
+
+> 使用 TUI / GUI 双引擎配置向导快速初始化站点，附常见安装与启动故障排查表。
+
+📂 **领域**：入门与环境 &nbsp;·&nbsp; 🏷️ **标签**：`#Setup` `#向导` `#排障` &nbsp;·&nbsp; ⏱️ **阅读**：约 6 分钟
+
 ---
 
-## 四、Setup 交互式配置向导全解（TUI 与 GUI 双引擎）
+## 1. Setup 交互式配置向导全解（TUI 与 GUI 双引擎）
 
 手写 `.env`、`wrangler.toml` 和 `src/config.ts` 既枯燥又容易写错变量名。Quasar v2.0.0 内置了两套零外部依赖的官方配置向导：**终端真彩 TUI（`scripts/setup.mjs`）** 与 **本地暗色网页工作室 GUI（`scripts/setup-gui.mjs`）**。
 
@@ -66,7 +65,7 @@ tags: ["Setup", "向导", "排障"]
 
 ---
 
-## 五、常见安装与启动故障排查表
+## 2. 常见安装与启动故障排查表
 
 | 报错现象 / 症状 | 根本原因 | 精准解决方案 |
 | :--- | :--- | :--- |
@@ -80,3 +79,9 @@ tags: ["Setup", "向导", "排障"]
 | `pnpm build:ssg` 中途被强杀，发现 `src/pages/api` 不见了 | 进程收到无法捕获的 `SIGKILL` (`kill -9`)，未能执行 `finally` 还原钩子。 | 检查根目录是否存在 `.quasar-ssg-stash/`，将其中的 `src/pages/...` 移回对应路径，或直接执行 `git checkout -- src/pages/` 瞬间还原。 |
 
 完成本地初始化与运行模式选型后，请继续阅读 **《02 · Cloudflare Workers、KV/D1/R2 绑定与统一 CDN 部署全书》**，把你的 Quasar 站点正式推上全球边缘网络。
+
+---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [5 种运行部署模式](02b-five-deployment-modes) | [返回 Wiki 首页](Home) | [Workers 接入与源码](04-cloudflare-workers-deploy) |

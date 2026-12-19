@@ -1,12 +1,11 @@
----
-title: "同构孤岛调度器与 AI 原生 MCP / WebMCP"
-sidebarTitle: "孤岛调度与 MCP"
-subtitle: "详解 src/core/island-scheduler.js 生命周期调度，以及服务端 MCP 与客户端 WebMCP 协议。"
-description: "详解 src/core/island-scheduler.js 生命周期调度，以及服务端 MCP 与客户端 WebMCP 协议。"
-category: "底层架构与生态"
-order: 28
-cover: "/images/wiki/12-ecosystem.webp"
-tags: ["孤岛调度", "MCP", "WebMCP"]
+> 🏠 [Wiki 首页](Home) / **底层架构与生态** / `29 / 31`
+
+# 同构孤岛调度器与 AI 原生 MCP / WebMCP
+
+> 详解 src/core/island-scheduler.js 生命周期调度，以及服务端 MCP 与客户端 WebMCP 协议。
+
+📂 **领域**：底层架构与生态 &nbsp;·&nbsp; 🏷️ **标签**：`#孤岛调度` `#MCP` `#WebMCP` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟
+
 ---
 
 在导航栏看得见的文章、语阁、时刻、音乐、相册、友链与 `/admin` 后台之外，Quasar v2.0.0 的代码库底层还埋藏着一整套面向前端极客、AI Agent 生态与极端网络环境的工程巧思。
@@ -197,3 +196,7 @@ curl -s -X POST https://blog.example.com/mcp \
   2. `get_page_context`：读取当前页面的 `document.title`、`window.location.href` 以及 `#main-content` 的前 1,200 字符纯文本摘要，让 AI 瞬间理解读者正在浏览的段落。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [CSP 速查与排障](27-csp-directives-and-cli) | [返回 Wiki 首页](Home) | [右键菜单与 PWA](29-context-menu-and-pwa) |

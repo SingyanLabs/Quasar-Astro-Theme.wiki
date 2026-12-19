@@ -1,19 +1,18 @@
----
-title: "星空语阁：独立 SEO 路由与深度 DIY"
-sidebarTitle: "语阁：SEO 与定制"
-subtitle: "/notes/[slug] 独立路由与全站搜索打通、NOTES_CONFIG 自定义选项及排障清单。"
-description: "/notes/[slug] 独立路由与全站搜索打通、NOTES_CONFIG 自定义选项及排障清单。"
-category: "核心板块图鉴"
-order: 18
-cover: "/images/wiki/07-notes.webp"
-tags: ["语阁", "DIY", "SEO"]
+> 🏠 [Wiki 首页](Home) / **核心板块图鉴** / `19 / 31`
+
+# 星空语阁：独立 SEO 路由与深度 DIY
+
+> /notes/[slug] 独立路由与全站搜索打通、NOTES_CONFIG 自定义选项及排障清单。
+
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#语阁` `#DIY` `#SEO` &nbsp;·&nbsp; ⏱️ **阅读**：约 4 分钟
+
 ---
 
-## 4. `/notes/[slug]` SEO 独立路由与全站搜索打通
+## 1. `/notes/[slug]` SEO 独立路由与全站搜索打通
 
 许多单页弹窗式语录页最大的痛点是「无法直接分享某一条句子」且「搜索引擎抓不到正文」。Quasar 通过**双路由同构渲染**完美化解了这个矛盾：
 
-### 4.1 静态预渲染与结构化数据（`src/pages/notes/[slug].astro`）
+### 1.1 静态预渲染与结构化数据（`src/pages/notes/[slug].astro`）
 
 - 在 `astro build` 构建期，`getStaticPaths()` 会遍历 `src/content/notes/` 下的全部文件，为每一条语录生成独立的静态 HTML（`export const prerender = true`）。
 - 页面自动清洗 Markdown 源码（`extractCleanText` 剥离代码块、HTML 标签、图片与链接语法），按以下优先级拼接 160 字符以内的 SEO 描述：
@@ -22,7 +21,7 @@ tags: ["语阁", "DIY", "SEO"]
 - 自动向 `<BaseLayout type="article">` 注入标准 Schema.org `Article` JSON-LD，包含 `headline`、`description`、`url`、`inLanguage: 'zh-CN'`、`articleSection`（对应 `category`）、`author` 与 `publisher`。
 - `<notes-widget>` 携带 `data-active-slug={slug}`。访客通过外部链接直接打开 `/notes/01-simplicity` 时，`checkJumpTarget()` 会识别 `datasetSlug`，以 `immediate = true` 无闪烁直接展开该条语录的专注卷页；关闭后平滑退回完整的语阁目录。
 
-### 4.2 与全站搜索（`/search-index.json`）的联动链路
+### 1.2 与全站搜索（`/search-index.json`）的联动链路
 
 打开 `src/islands/navbar/search/index-builder.js` 可以看到，构建期索引生成器会自动扫描 `/src/content/**/*.{md,mdx}`：
 
@@ -35,9 +34,9 @@ tags: ["语阁", "DIY", "SEO"]
 
 ---
 
-## 5. `NOTES_CONFIG` 配置与深度 DIY 指南
+## 2. `NOTES_CONFIG` 配置与深度 DIY 指南
 
-### 5.1 修改语阁卷首文案（`src/config.ts`）
+### 2.1 修改语阁卷首文案（`src/config.ts`）
 
 打开 `src/config.ts`，找到 `NOTES_CONFIG`：
 
@@ -58,7 +57,7 @@ export const NOTES_CONFIG = {
 };
 ```
 
-### 5.2 DIY 1：自定义分类顺序或固定展示顺序（关闭随机洗牌）
+### 2.2 DIY 1：自定义分类顺序或固定展示顺序（关闭随机洗牌）
 
 - **想关闭每次进页的随机洗牌，改为严格按文件名排序？**
   打开 `src/islands/notes/widget.js`，注释掉第 192–194 行的洗牌调用即可：
@@ -86,7 +85,7 @@ const sortedCats = Array.from(catSet).sort((a, b) => {
 categories = ['全部', ...sortedCats];
 ```
 
-### 5.3 DIY 2：定制星空幕布色温与书房阅读宽度
+### 2.3 DIY 2：定制星空幕布色温与书房阅读宽度
 
 在 `src/islands/notes/style.css` 中，你可以轻松调整视觉氛围：
 
@@ -104,13 +103,13 @@ categories = ['全部', ...sortedCats];
 
 3. **替换自托管宋体字体**：若面向国内网络环境希望免去 Google Fonts 请求，可将 `src/pages/notes.astro` 与 `src/pages/notes/[slug].astro` 中的 `serifFontHref` 替换为国内镜像或自己托管在 R2 上的分片字体 CSS 地址（记得在 `/admin` CSP 白名单中放行对应字体源，或直接使用同源 `/fonts/...`）。
 
-### 5.4 DIY 3：在 Svelte 分类栏中显示每个分类的条目数量
+### 2.4 DIY 3：在 Svelte 分类栏中显示每个分类的条目数量
 
 如果你希望分类按钮显示成 `全部 (12)`、`书摘 (5)`，只需在 `src/pages/notes.astro` 统计各分类计数并传入 `CategoryFilter`，再微调 `src/islands/notes/NotesFilter.svelte` 的按钮模板即可。因为 `widget.js` 筛选时依赖的是 `btn.dataset.filter` 而非按钮文本，所以加上数量角标后完全不破坏现有筛选逻辑。
 
 ---
 
-## 6. 常见问题与排障清单（Troubleshooting）
+## 3. 常见问题与排障清单（Troubleshooting）
 
 | 现象 | 根因排查 | 解决方案 |
 | :--- | :--- | :--- |
@@ -120,3 +119,9 @@ categories = ['全部', ...sortedCats];
 | **卷页展开没有 3D 神奇效果，而是瞬间弹出** | 当前触发了性能降级模式（`html.perf-degraded`）或操作系统开启了「减弱动态效果（`prefers-reduced-motion: reduce`）」 | 检查顶栏性能模式开关是否被设为静默/低动效模式，或检查系统辅助功能设置 |
 | **字体一直是黑体，没有变成宋体** | 网络无法直连 `fonts.googleapis.com`，8 秒超时熔断后回退到了系统字体栈 | 将 `serifFontHref` 更换为国内可访问的字体 CDN，或把精简子集后的 `.woff2` 放入 `public/fonts/` 同源加载 |
 | **直接访问 `/notes/中文文件名` 偶尔 404** | 不同托管平台对 URL 编码后的非 ASCII 静态文件路径处理不一致 | 统一使用纯英文小写与短横线命名 `src/content/notes/` 下的文件（如 `04-zen-design.md`） |
+
+---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [语阁：架构与算法](17-notes-salon-and-schema) | [返回 Wiki 首页](Home) | [友链与出站拦截](19-friends-and-external-guard) |

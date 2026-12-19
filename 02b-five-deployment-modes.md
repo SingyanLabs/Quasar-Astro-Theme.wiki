@@ -1,15 +1,14 @@
----
-title: "5 种运行与部署模式全解"
-sidebarTitle: "5 种运行部署模式"
-subtitle: "从纯静态 SSG 到 Cloudflare Workers 全栈、Node SSR 的 5 种运行与部署模式实战对照。"
-description: "从纯静态 SSG 到 Cloudflare Workers 全栈、Node SSR 的 5 种运行与部署模式实战对照。"
-category: "入门与环境"
-order: 2.5
-cover: "/images/wiki/01-quickstart.webp"
-tags: ["SSG", "SSR", "部署模式"]
+> 🏠 [Wiki 首页](Home) / **入门与环境** / `03 / 31`
+
+# 5 种运行与部署模式全解
+
+> 从纯静态 SSG 到 Cloudflare Workers 全栈、Node SSR 的 5 种运行与部署模式实战对照。
+
+📂 **领域**：入门与环境 &nbsp;·&nbsp; 🏷️ **标签**：`#SSG` `#SSR` `#部署模式` &nbsp;·&nbsp; ⏱️ **阅读**：约 7 分钟
+
 ---
 
-## 三、5 种运行与部署模式全解与生产实战
+## 1. 5 种运行与部署模式全解与生产实战
 
 Quasar v2.0.0 最大的架构突破之一，是通过 `src/lib/runtime/` 统一抽象了云端与本地的 KV、D1 与特性开关，让同一份代码无缝适配 **5 种运行与部署模式**。
 
@@ -448,3 +447,7 @@ jobs:
 > **提示**：如部署到自定义域名，请在 `public/CNAME` 写入你的域名，并同步修改 `astro.config.mjs` 的 `site: 'https://your-domain.com'`。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [环境准备与 pnpm](02-environment-setup) | [返回 Wiki 首页](Home) | [Setup 向导与排障](03-setup-wizard-and-faq) |

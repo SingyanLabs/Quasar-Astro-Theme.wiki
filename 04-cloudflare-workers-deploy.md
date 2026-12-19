@@ -1,12 +1,11 @@
----
-title: "Cloudflare Workers Git 接入与源码解剖"
-sidebarTitle: "Workers 接入与源码"
-subtitle: "零门槛接入 Cloudflare Workers Builds，逐行解析 wrangler.toml 与 src/worker.ts。"
-description: "零门槛接入 Cloudflare Workers Builds，逐行解析 wrangler.toml 与 src/worker.ts。"
-category: "云端部署与存储"
-order: 4
-cover: "/images/wiki/02-cloudflare.webp"
-tags: ["Cloudflare", "Workers", "部署"]
+> 🏠 [Wiki 首页](Home) / **云端部署与存储** / `05 / 31`
+
+# Cloudflare Workers Git 接入与源码解剖
+
+> 零门槛接入 Cloudflare Workers Builds，逐行解析 wrangler.toml 与 src/worker.ts。
+
+📂 **领域**：云端部署与存储 &nbsp;·&nbsp; 🏷️ **标签**：`#Cloudflare` `#Workers` `#部署` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟
+
 ---
 
 **Cloudflare Workers** 是 Quasar v2.0.0 的原生一等公民部署平台。借助 Workers Static Assets（静态资源零冷启动边缘分发）与按需 SSR（服务端动态路由）、KV 边缘键值缓存、R2 零出站费对象存储以及 Cron Trigger 定时预热，你可以在免费额度内跑起一座兼具 3D 生态地球、云相册、全站 Strict Nonce CSP 与在线管理后台的现代化独立站点。
@@ -15,7 +14,7 @@ tags: ["Cloudflare", "Workers", "部署"]
 
 ---
 
-## 一、Cloudflare Workers Builds 零门槛 Git 接入全流程
+## 1. Cloudflare Workers Builds 零门槛 Git 接入全流程
 
 推荐使用 Cloudflare 官方的 **Workers Builds**（直接关联 GitHub / GitLab 仓库，每次 `git push` 自动构建并原子切换线上版本），无需在本地维护复杂的 CI 脚本。
 
@@ -58,7 +57,7 @@ Cloudflare Workers Builds 构建容器会自动读取仓库根目录的 `.node-v
 
 ---
 
-## 二、`wrangler.toml` 与 `src/worker.ts` 逐行源码解剖
+## 2. `wrangler.toml` 与 `src/worker.ts` 逐行源码解剖
 
 ### 1. `wrangler.toml` 完整配置与逐行解析
 
@@ -158,3 +157,7 @@ export default {
    - 云相册键名前缀为 `albums:v1:init:`，自动增量刷新间隔设为 **12 小时**（`ALBUM_INIT_TTL_MS = 12 * 60 * 60 * 1000`），避免每 15 分钟无意义消耗 Cloudflare 免费版每天 1,000 次 KV 写入额度；同时将每张照片压缩为 6 元素精简元组 `CompactPhotoTuple = [id, mediaPath, width, height, takenMs, durationMs]`，剥离重复的 `https://lh3.googleusercontent.com/` 前缀，单 Key 体积直降 **85% 以上**。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [Setup 向导与排障](03-setup-wizard-and-faq) | [返回 Wiki 首页](Home) | [KV/R2/D1 与环境变量](05-kv-r2-d1-bindings) |

@@ -1,12 +1,11 @@
----
-title: "Strict Nonce CSP 架构与三层自动放行"
-sidebarTitle: "CSP 架构与自动放行"
-subtitle: "每请求 128-bit Nonce CSP 引擎的六大核心文件职责与三层零配置自动放行机制。"
-description: "每请求 128-bit Nonce CSP 引擎的六大核心文件职责与三层零配置自动放行机制。"
-category: "后台与安全内核"
-order: 26
-cover: "/images/wiki/11-csp.webp"
-tags: ["CSP", "安全", "Nonce"]
+> 🏠 [Wiki 首页](Home) / **后台与安全内核** / `27 / 31`
+
+# Strict Nonce CSP 架构与三层自动放行
+
+> 每请求 128-bit Nonce CSP 引擎的六大核心文件职责与三层零配置自动放行机制。
+
+📂 **领域**：后台与安全内核 &nbsp;·&nbsp; 🏷️ **标签**：`#CSP` `#安全` `#Nonce` &nbsp;·&nbsp; ⏱️ **阅读**：约 7 分钟
+
 ---
 
 在现代 Web 安全体系中，**Content-Security-Policy（内容安全策略，简称 CSP）** 是抵御跨站脚本攻击（XSS）、恶意第三方脚本注入与数据外泄的最后一道、也是最硬核的浏览器级防线。然而绝大多数个人博客在配置 CSP 时往往陷入两个极端：要么彻底放弃不配，要么为了图省事在 `script-src` 中塞入 `'unsafe-inline'` 与 `'unsafe-eval'`——而一旦开启 `'unsafe-inline'`，CSP 防御 XSS 的核心价值几乎归零。
@@ -113,3 +112,7 @@ Quasar 用 `collectSiteMarkdownAutoOrigins()` 从根源上终结了这一顽疾�
   - `relaxed`（兼容调试模式）：为 7 大指令追加 `https:` 通配协议放行，适合你在调试复杂第三方插件时临时定位问题（排障完成后务必切回 `strict` 并改为精准白名单）。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [工作台与零暴露关闭](25-admin-workbench-and-disable) | [返回 Wiki 首页](Home) | [CSP 速查与排障](27-csp-directives-and-cli) |

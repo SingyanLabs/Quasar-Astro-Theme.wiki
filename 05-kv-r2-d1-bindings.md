@@ -1,15 +1,14 @@
----
-title: "KV / R2 / D1 绑定与环境变量铁律"
-sidebarTitle: "KV/R2/D1 与环境变量"
-subtitle: "Dashboard 存储绑定实操指南，彻底分清 Build Variables 与 Runtime Variables / Secrets。"
-description: "Dashboard 存储绑定实操指南，彻底分清 Build Variables 与 Runtime Variables / Secrets。"
-category: "云端部署与存储"
-order: 5
-cover: "/images/wiki/02-cloudflare.webp"
-tags: ["KV", "R2", "D1", "环境变量"]
+> 🏠 [Wiki 首页](Home) / **云端部署与存储** / `06 / 31`
+
+# KV / R2 / D1 绑定与环境变量铁律
+
+> Dashboard 存储绑定实操指南，彻底分清 Build Variables 与 Runtime Variables / Secrets。
+
+📂 **领域**：云端部署与存储 &nbsp;·&nbsp; 🏷️ **标签**：`#KV` `#R2` `#D1` `#环境变量` &nbsp;·&nbsp; ⏱️ **阅读**：约 5 分钟
+
 ---
 
-## 三、Dashboard 绑定实操指南：KV、R2 与可选 D1
+## 1. Dashboard 绑定实操指南：KV、R2 与可选 D1
 
 > **重要提醒**：如果你通过 `wrangler.toml` 部署，一旦在 `wrangler.toml` 中声明了 `[[kv_namespaces]]` 或 `[[r2_buckets]]`，`wrangler deploy` 会以配置文件为准覆盖 Dashboard 绑定。因此建议**二选一**：要么全部在 Dashboard 绑定（保持 `wrangler.toml` 中对应块为注释），要么全部写在 `wrangler.toml` 中（注意不要将含真实 ID 的私人 `wrangler.toml` 推到公开开源仓库）。
 
@@ -54,7 +53,7 @@ Quasar 的常规博客阅读、KV 缓存与 GitHub 写文章均**不强制依赖
 
 ---
 
-## 四、铁律：Build Variables vs Runtime Variables / Secrets 完全对照表
+## 2. 铁律：Build Variables vs Runtime Variables / Secrets 完全对照表
 
 Cloudflare Workers Builds 中有**两处**极其相似的环境变量配置面板，放错位置会导致「构建时拿不到 CDN 域名」或「线上 `/admin` 提示未配置密码」：
 
@@ -101,3 +100,7 @@ Cloudflare Workers Builds 中有**两处**极其相似的环境变量配置面�
 > ```
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [Workers 接入与源码](04-cloudflare-workers-deploy) | [返回 Wiki 首页](Home) | [R2 同步与排障](06-r2-cdn-sync-and-faq) |

@@ -1,19 +1,18 @@
----
-title: "Lit 3 磁吸挂件、抛物线开屏与排障"
-sidebarTitle: "挂件与开屏动效"
-subtitle: "Lit 3 原生 Web Components 首页毛玻璃磁吸挂件、抛物线蓝点开屏幕布与综合排障。"
-description: "Lit 3 原生 Web Components 首页毛玻璃磁吸挂件、抛物线蓝点开屏幕布与综合排障。"
-category: "核心板块图鉴"
-order: 22
-cover: "/images/wiki/09-about.webp"
-tags: ["Lit", "挂件", "开屏动效"]
+> 🏠 [Wiki 首页](Home) / **核心板块图鉴** / `23 / 31`
+
+# Lit 3 磁吸挂件、抛物线开屏与排障
+
+> Lit 3 原生 Web Components 首页毛玻璃磁吸挂件、抛物线蓝点开屏幕布与综合排障。
+
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#Lit` `#挂件` `#开屏动效` &nbsp;·&nbsp; ⏱️ **阅读**：约 6 分钟
+
 ---
 
-## 第三部分：Lit 3 原生 Web Components 首页挂件与磁吸拖拽
+## 1. Lit 3 原生 Web Components 首页挂件与磁吸拖拽
 
 首页右侧悬浮的玻璃小组件与左下角简介区全部位于 `src/islands/widgets/`。Quasar 选用极轻量的 **Lit 3** 编写标准 Web Components，并巧妙采用 **Light DOM 模式**（重写 `createRenderRoot() { this.innerHTML = ''; return this; }`），从而 100% 复用全局毛玻璃 `.glass-widget`、深浅色切换 `html.light-mode` 与降级样式，无需在 Shadow DOM 里重复打包 CSS。
 
-### 3.1 `src/islands/widgets/` 全组件速查表
+### 1.1 `src/islands/widgets/` 全组件速查表
 
 | 文件路径 | 自定义标签 / 组件 | 职责与核心特性 |
 | :--- | :--- | :--- |
@@ -25,7 +24,7 @@ tags: ["Lit", "挂件", "开屏动效"]
 | `BioFooter.astro` | `BioFooter` | 首页左下角固定简介区，读取 `bioHeader`、`bioTitle`、`bioDesc` 并内嵌 `/privacy` 隐私政策入口 |
 | `magnetic-drag.js` | `attachMagneticDrag()` | 基于按需加载的 GSAP `Draggable` + 离屏 Canvas 2D 实现的**磁吸拖拽粒子引擎** |
 
-### 3.2 `magnetic-drag.js` 磁吸粒子力学与 `SITE_CONFIG` 定制
+### 1.2 `magnetic-drag.js` 磁吸粒子力学与 `SITE_CONFIG` 定制
 
 当你拖动首页的天气或语录玻璃卡片时：
 
@@ -66,11 +65,11 @@ export const SITE_CONFIG = {
 
 ---
 
-## 第四部分：抛物线蓝点开屏幕布（`src/islands/intro/` + `INTRO_CONFIG`）
+## 2. 抛物线蓝点开屏幕布（`src/islands/intro/` + `INTRO_CONFIG`）
 
 首次进入站点时，黑色极简幕布上会出现你的品牌词，一颗主题色圆角方块从天而降，在三个字母之间完成优雅的**两段抛物线弹跳 + 字母弹性压缩回弹**，最终稳稳落定并放大 `450` 倍化作圆形幕布揭开首页 3D 地球。
 
-### 4.1 架构与安全熔断机制
+### 2.1 架构与安全熔断机制
 
 - **`Intro.astro`**：根据 `INTRO_CONFIG.enabled` 决定是否渲染 `#intro-container`；若当前会话已播放过（`window._introHasPlayed`）或处于降级模式（`perf-degraded`），内联脚本在首帧渲染前就立即 `display: none` 隐藏幕布。此外内置 **6000ms 安全兜底定时器**，万一外部网络导致动画脚本异常未启动，6 秒后自动撤幕并派发 `intro-reveal` 与 `intro-complete`，绝不黑屏卡死。
 - **`IntroWord.astro`**：负责按字符拆解 `word`、计算三个落点索引、为命中 `stemIndex` 的小写 `'i'` **自动替换为无点土耳其字母 `'ı'`**（让蓝点完美化身字母 `i` 上方的那一点！）。
@@ -81,7 +80,7 @@ export const SITE_CONFIG = {
   4. 若页面尚未加载完毕，蓝点会在 `stemIndex` 上方以 `0.45s` 节拍轻盈原地小跳等待（最长 `1200ms` 强制放行）；
   5. 触发 `triggerExpand()`：蓝点放大 `scale: 450`、`borderRadius: '50%'`，在第 `1.05s` 派发 `intro-reveal` 唤醒首页 3D 地球同步播放入场推进动画，随后淡出幕布。
 
-### 4.2 `INTRO_CONFIG` 全字段精讲与防撞算法
+### 2.2 `INTRO_CONFIG` 全字段精讲与防撞算法
 
 ```ts
 export const INTRO_CONFIG = {
@@ -97,7 +96,7 @@ export const INTRO_CONFIG = {
 
 > **防越界与防重复保护**：`IntroWord.astro` 内置了 `clampIdx()` 与 `pickDistinct()`。如果你不小心把某个索引填超了单词长度，或把两个索引填成了同一个数字，组件会自动回退并挑选尚未占用的字符下标，保证动画绝不崩溃。不过为了抛物线轨迹**先向右跃、再向左折返**（或错落有致）的最佳视觉节奏，强烈建议手动按字符下标精准规划！
 
-### 4.3 不同字长品牌词的实战配置对照表
+### 2.3 不同字长品牌词的实战配置对照表
 
 记住黄金口诀：**下标从 `0` 开始数，优先让 `stemIndex` 落在小写字母 `i` 上（自动变无点 `ı`），并让 `bounce1 → bounce2 → stem` 形成跨度舒展的折返轨迹**。
 
@@ -175,7 +174,7 @@ export const INTRO_CONFIG = {
 
 ---
 
-## 第五部分：综合排障清单（Troubleshooting）
+## 3. 综合排障清单（Troubleshooting）
 
 | 现象 | 根因排查 | 解决方案 |
 | :--- | :--- | :--- |
@@ -186,3 +185,9 @@ export const INTRO_CONFIG = {
 | **首页天气挂件一直显示「未知位置 / 无法获取天气」** | 用户拒绝了浏览器定位权限，或网络拦截了 `api.open-meteo.com` / `api.bigdatacloud.net` | 确认浏览器未阻止定位与上述两个域名；若站点开启了 Strict CSP，确认这两个源已在 `connect-src` 白名单内 |
 | **修改了 `INTRO_CONFIG.word` 后开屏黑屏或直接跳过** | `word` 少于 3 个字符导致找不到 `#letter-n1`/`#letter-n2`/`#i-stem` 三个独立元素，触发了 `engine.js` 第 43 行的安全跳过逻辑 | 将 `word` 保持在 3 个字符以上，并确保 `bounce1Index`、`bounce2Index`、`stemIndex` 在 `[0, word.length - 1]` 范围内 |
 | **本地调试改了 `INTRO_CONFIG`，刷新后为什么不播开屏？** | `window._introHasPlayed` 仅在单页 View Transitions 软跳转时持久化；如果硬刷新仍不播，通常是因为曾触发过 `perf-degraded` | 在浏览器 DevTools 执行 `localStorage.removeItem('quasar-perf'); sessionStorage.removeItem('quasar-perf');` 后硬刷新即可重新观赏开屏 |
+
+---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [关于页与 3D 地球](21-about-and-3d-earth) | [返回 Wiki 首页](Home) | [Admin 架构与 TOTP](23-admin-architecture-and-totp) |

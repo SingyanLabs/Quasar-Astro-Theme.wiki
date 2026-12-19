@@ -1,12 +1,11 @@
----
-title: "关于页六大叙事与 3D 生态地球剖析"
-sidebarTitle: "关于页与 3D 地球"
-subtitle: "定制 /about 叙事章节，深入解析 Three.js 实时晨昏线地球与 NASA EONET 遥测数据。"
-description: "定制 /about 叙事章节，深入解析 Three.js 实时晨昏线地球与 NASA EONET 遥测数据。"
-category: "核心板块图鉴"
-order: 21
-cover: "/images/wiki/09-about.webp"
-tags: ["关于页", "Three.js", "3D地球"]
+> 🏠 [Wiki 首页](Home) / **核心板块图鉴** / `22 / 31`
+
+# 关于页六大叙事与 3D 生态地球剖析
+
+> 定制 /about 叙事章节，深入解析 Three.js 实时晨昏线地球与 NASA EONET 遥测数据。
+
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#关于页` `#Three.js` `#3D地球` &nbsp;·&nbsp; ⏱️ **阅读**：约 8 分钟
+
 ---
 
 如果说文章、时刻与语阁承载了博客的「文字灵魂」，那么**抛物线开屏幕布**、**首页 3D 生态地球与 Lit 磁吸挂件**，以及**关于页六大连续叙事章节**，就是 Quasar v2.0.0 最具辨识度的视觉名片。
@@ -15,7 +14,7 @@ tags: ["关于页", "Three.js", "3D地球"]
 
 ---
 
-## 第一部分：关于页六大叙事章节（`/about`）与 `ABOUT_CONFIG` 全定制
+## 1. 关于页六大叙事章节（`/about`）与 `ABOUT_CONFIG` 全定制
 
 关于页路由位于 `src/pages/about.astro`（`prerender = false`），它摒弃了传统「长文档从上往下滚」的单调结构，采用**「静止 3D 地球地平线底座（`transition:persist="earth-canvas"`，`deferMs={4000}`）+ 连续滚动粘性叙事跑道（`#about-scroll-runway` + `#about-sticky-stage`）+ 六幕严格非重叠接力」**的电影级编排。
 
@@ -94,7 +93,7 @@ contact: {
 
 ---
 
-## 第二部分：3D 生态地球（`src/islands/earth/`）深度技术剖析
+## 2. 3D 生态地球（`src/islands/earth/`）深度技术剖析
 
 Quasar 的 3D 地球并非直接套用现成组件库，而是在 `src/islands/earth/engine.js`（约 1,912 行）中基于 **Three.js + 9 套自研 GLSL 着色器**打造的天文与地理生态可视化引擎。
 
@@ -172,3 +171,7 @@ export const EARTH_CONFIG = {
 - **手动一键恢复**：访客随时可以在顶栏性能按钮触发 `quasar-perf-force` 事件，重新切回 `high` 满血画质。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [Relay 与头像 CSP](20-relay-and-avatar-csp) | [返回 Wiki 首页](Home) | [挂件与开屏动效](22-widgets-intro-and-faq) |

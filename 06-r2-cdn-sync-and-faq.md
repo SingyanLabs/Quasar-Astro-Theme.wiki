@@ -1,15 +1,14 @@
----
-title: "R2 CDN 媒体同步与部署排障手册"
-sidebarTitle: "R2 同步与排障"
-subtitle: "深入剖析 PUBLIC_CDN_URL、R2 S3 Token 与 sync-r2.mjs 自动同步流水线，附高频报错排查。"
-description: "深入剖析 PUBLIC_CDN_URL、R2 S3 Token 与 sync-r2.mjs 自动同步流水线，附高频报错排查。"
-category: "云端部署与存储"
-order: 6
-cover: "/images/wiki/02-cloudflare.webp"
-tags: ["R2", "CDN", "排障"]
+> 🏠 [Wiki 首页](Home) / **云端部署与存储** / `07 / 31`
+
+# R2 CDN 媒体同步与部署排障手册
+
+> 深入剖析 PUBLIC_CDN_URL、R2 S3 Token 与 sync-r2.mjs 自动同步流水线，附高频报错排查。
+
+📂 **领域**：云端部署与存储 &nbsp;·&nbsp; 🏷️ **标签**：`#R2` `#CDN` `#排障` &nbsp;·&nbsp; ⏱️ **阅读**：约 6 分钟
+
 ---
 
-## 五、深度剖析：`PUBLIC_CDN_URL`、R2 S3 Token 与 `scripts/sync-r2.mjs` 全流程
+## 1. 深度剖析：`PUBLIC_CDN_URL`、R2 S3 Token 与 `scripts/sync-r2.mjs` 全流程
 
 很多开发者好奇：为什么我只把图片放进 `public/images/`，在 Markdown 里照常写 `/images/cover.webp`，部署到 Cloudflare 后所有图片、音乐和地球贴图就神奇地走上了自己的 R2 CDN，而且完全不用改一行源码？
 
@@ -84,7 +83,7 @@ Cloudflare Workers Static Assets 对单次部署的文件总体积与文件数�
 
 ---
 
-## 六、Cloudflare 部署高频报错与排障手册
+## 2. Cloudflare 部署高频报错与排障手册
 
 | 报错现象 / 日志特征 | 根本原因 | 解决方案 |
 | :--- | :--- | :--- |
@@ -99,3 +98,9 @@ Cloudflare Workers Static Assets 对单次部署的文件总体积与文件数�
 | 页面图片出现 `/cdn-cgi/image/` 403 请求（虽然页面自动回退显示了） | 当前域名未在 Cloudflare 开启 **Speed → Optimization → Image Transformations**，但 `CF_IMAGE_TRANSFORM` 默认为 `true`。 | 如不需要在线裁剪转码，在 Build Variables 中添加 `CF_IMAGE_TRANSFORM=false`，即可彻底消除无谓的回退请求。 |
 
 至此，你的 Quasar 站点已经具备了企业级的边缘部署、定时预热与零流量费 R2 CDN 架构。下一章我们将进入核心内容创作与视觉定制：**《03 · 文章系统、全站 DIY 视觉定制与 LaTeX 数学排版全书》**。
+
+---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [KV/R2/D1 与环境变量](05-kv-r2-d1-bindings) | [返回 Wiki 首页](Home) | [文章架构与写作规范](07-posts-architecture-and-markdown) |

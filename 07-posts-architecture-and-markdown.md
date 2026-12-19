@@ -1,12 +1,11 @@
----
-title: "文章系统架构与 Markdown 写作规范"
-sidebarTitle: "文章架构与写作规范"
-subtitle: "拆解文章系统核心组件、Frontmatter 全字段规范、出版级表格与 Callout 提示框语法。"
-description: "拆解文章系统核心组件、Frontmatter 全字段规范、出版级表格与 Callout 提示框语法。"
-category: "写作排版与定制"
-order: 7
-cover: "/images/wiki/03-posts.webp"
-tags: ["Markdown", "Frontmatter", "排版"]
+> 🏠 [Wiki 首页](Home) / **写作排版与定制** / `08 / 31`
+
+# 文章系统架构与 Markdown 写作规范
+
+> 拆解文章系统核心组件、Frontmatter 全字段规范、出版级表格与 Callout 提示框语法。
+
+📂 **领域**：写作排版与定制 &nbsp;·&nbsp; 🏷️ **标签**：`#Markdown` `#Frontmatter` `#排版` &nbsp;·&nbsp; ⏱️ **阅读**：约 7 分钟
+
 ---
 
 **文章（Posts）** 是博客的长文主阵地，而**视觉与品牌定制**决定了你的站点是「千篇一律的模板」还是「独一无二的数字星球」。
@@ -15,7 +14,7 @@ tags: ["Markdown", "Frontmatter", "排版"]
 
 ---
 
-## 一、文章系统架构与全部核心组件拆解
+## 1. 文章系统架构与全部核心组件拆解
 
 Quasar 的文章系统分布在 **页面路由层**、**孤岛交互层（`src/islands/posts/`）** 与 **全站检索/订阅层** 三个平面中，既保证静态 HTML 的秒开速度，又实现了接近原生客户端的丝滑转场。
 
@@ -66,7 +65,7 @@ Quasar 的文章系统分布在 **页面路由层**、**孤岛交互层（`src/i
 
 ---
 
-## 二、Markdown 写作规范、Frontmatter 字段与排版能力
+## 2. Markdown 写作规范、Frontmatter 字段与排版能力
 
 ### 1. 文件命名与 Content Collections
 
@@ -134,3 +133,7 @@ draft: false
 - **宽表格自适应**：标准 GFM 表格无需手写外层 `<div>`，`detail-engine.js` 会自动包裹滚动容器并在移动端/窄屏下于左右边缘渲染渐隐提示阴影。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [R2 同步与排障](06-r2-cdn-sync-and-faq) | [返回 Wiki 首页](Home) | [LaTeX / KaTeX 公式](08-latex-katex-showcase) |

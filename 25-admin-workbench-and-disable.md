@@ -1,19 +1,18 @@
----
-title: "Admin 后台：六大工作台、彻底关闭与排障"
-sidebarTitle: "工作台与零暴露关闭"
-subtitle: "六大在线编辑工作台功能巡礼、在纯静态模式彻底关闭后台（零暴露）及生产排障。"
-description: "六大在线编辑工作台功能巡礼、在纯静态模式彻底关闭后台（零暴露）及生产排障。"
-category: "后台与安全内核"
-order: 25
-cover: "/images/wiki/10-admin.webp"
-tags: ["Admin", "工作台", "排障"]
+> 🏠 [Wiki 首页](Home) / **后台与安全内核** / `26 / 31`
+
+# Admin 后台：六大工作台、彻底关闭与排障
+
+> 六大在线编辑工作台功能巡礼、在纯静态模式彻底关闭后台（零暴露）及生产排障。
+
+📂 **领域**：后台与安全内核 &nbsp;·&nbsp; 🏷️ **标签**：`#Admin` `#工作台` `#排障` &nbsp;·&nbsp; ⏱️ **阅读**：约 6 分钟
+
 ---
 
-## 5. 六大在线工作台模块巡礼
+## 1. 六大在线工作台模块巡礼
 
 登录 `/admin` 后，左侧导航栏将 10 个路由清晰组织为 **6 大核心功能模块**，每个模块均有独立 URL 并支持直达与刷新保活：
 
-### 5.1 概览与系统运维（`/admin/overview`）
+### 1.1 概览与系统运维（`/admin/overview`）
 
 对应 `OverviewIsland.astro` 与 `/api/admin/system`：
 - **运行态全景卡片**：实时显示部署平台（Cloudflare Workers / Node.js）、当前运行时缓存模式（`cloudflare` / `local-heavy` / `node-memory` / `no-cache`）、KV/D1/R2 绑定名称与连通性、内容写入后端（`GitHub` 仓库名或 `Local` 本地磁盘）。
@@ -22,7 +21,7 @@ tags: ["Admin", "工作台", "排障"]
   - **刷新相册缓存（`refresh-albums` / `refresh-albums-step`）**：支持分步拉取 Google Photos 公开相册，避免单个 Worker 请求超时。
   - **一键全量刷新（`refresh-all`）**与**清空系统缓存（`clear-cache`）**。
 
-### 5.2 安全态势中心（`/admin/security`）
+### 1.2 安全态势中心（`/admin/security`）
 
 对应 `SecurityIsland.astro`：
 - **全息安全反应堆与等级评估**：根据是否使用 PBKDF2 哈希、是否配置独立 `ADMIN_SESSION_SECRET`、是否启用 TOTP / Passkey / Google OAuth、近 24h/7d 异常登录次数及运行环境版本，综合呈现绿/黄/红三态防护等级。
@@ -35,25 +34,25 @@ tags: ["Admin", "工作台", "排障"]
   2. **核心程序与版本**：列出 Astro、ReScript、Three.js、GSAP 等核心依赖版本清单。
   3. **CSP 策略与白名单**：可视化查看自动放行源、热增删自定义域名白名单、屏蔽误收录的自动源、切换 Strict/Relaxed 模式，并查阅 `/api/csp-report` 收集的最近 40 条浏览器违规上报。
 
-### 5.3 五大内容集合在线编辑器（`/admin/posts` · `moments` · `notes` · `music` · `friends`）
+### 1.3 五大内容集合在线编辑器（`/admin/posts` · `moments` · `notes` · `music` · `friends`）
 
 对应 `EditorIsland.astro` + `/api/admin/content` + `/api/admin/lyrics`：
 - **统一工作流**：左侧文件列表按中文拼音倒序排列（`localeCompare(..., 'zh-CN')`），支持新建 `.md`/`.mdx` 文件、搜索过滤、Markdown 源码编辑与保存提交（GitHub 模式支持自定义 Commit Message）。
 - **音乐 LRC 歌词联动**：在 `/admin/music` 编辑任意曲目时，界面会自动读取 Frontmatter 中的 `lyricUrl`，调用 `/api/admin/lyrics` 加载对应 `.lrc` 文件内容；如果歌词存放在本地 `public/`、GitHub 仓库或 R2 中，可以直接在同一界面修改并保存，外链歌词则提供经过 SSRF 过滤的只读预览。
 
-### 5.4 站点配置在线热编辑（`/admin/config`）
+### 1.4 站点配置在线热编辑（`/admin/config`）
 
 复用了 `EditorIsland.astro`，定向锁定仓库核心配置文件 `src/config.ts`：
 - 在线修改站点标题、导航栏、友链配置、相册地址、地球参数或 SEO 验证文件列表。
 - 为防止误操作导致全站崩溃，`admin-storage.ts` 在服务端硬编码禁止对 `config` 集合执行 `DELETE` 操作（调用删除会直接返回错误「不允许删除站点配置文件」）。
 
-### 5.5 双模媒体库（`/admin/media`）
+### 1.5 双模媒体库（`/admin/media`）
 
 对应 `MediaIsland.astro` + `/api/admin/media`：
 - **严格上传安检**：服务端不信任浏览器提交的 `file.type`，而是先校验扩展名黑名单（严禁 `svg`/`svgz`/`html`/`htm`/`xhtml`/`xml`/`js`/`mjs`/`cjs`/`php`/`sh`），再对照 `ALLOWED_UPLOAD_MIME_BY_EXT` 白名单（支持 `jpg`/`jpeg`/`png`/`webp`/`gif`/`avif`、音频 `mp3`/`m4a`/`wav`/`flac`/`ogg`、视频 `mp4`/`webm`、歌词 `lrc`/`txt` 与 `pdf`），最后对图片执行 **Magic Bytes 文件头二进制验真**（例如 PNG 必须以 `89 50 4E 47` 开头，WebP 必须匹配 `RIFF....WEBP`），彻底杜绝伪造后缀的 XSS 载荷上传。
 - **高效管理**：支持前缀筛选、分页游标加载、缩略图预览、一键复制 Markdown 图片语法或直链 URL，以及安全删除。
 
-### 5.6 后台设置与免密凭据管理（`/admin/settings`）
+### 1.6 后台设置与免密凭据管理（`/admin/settings`）
 
 对应 `SettingsIsland.astro`：
 - 集中管理已绑定的 Passkey 通行密钥与硬件安全密钥（查看算法、绑定时间、新增与吊销，强制 10 分钟 Step-Up 会话新鲜度）。
@@ -61,11 +60,11 @@ tags: ["Admin", "工作台", "排障"]
 
 ---
 
-## 6. 彻底关闭管理后台（零暴露与纯静态模式）
+## 2. 彻底关闭管理后台（零暴露与纯静态模式）
 
 如果你习惯纯本地 Git 写作、完全不需要在线 `/admin` 后台，或者打算部署为纯静态站点（GitHub Pages / Cloudflare Pages 纯静态 / Vercel Static），Quasar 提供了**一键硬关闭机制**，确保 `/admin` 及其所有 API 对外彻底隐身。
 
-### 6.1 使用内置 CLI 一键开关
+### 2.1 使用内置 CLI 一键开关
 
 ```bash
 # 彻底关闭管理后台（自动将 QUASAR_ENABLE_ADMIN=false 写入配置）
@@ -78,7 +77,7 @@ pnpm admin:on
 pnpm status
 ```
 
-### 6.2 通过环境变量关闭（Cloudflare Workers / CI 推荐）
+### 2.2 通过环境变量关闭（Cloudflare Workers / CI 推荐）
 
 在 Cloudflare Workers 的 **Variables and Secrets**（或本地 `.env`）中设置：
 
@@ -88,13 +87,13 @@ QUASAR_ENABLE_ADMIN=false
 
 `src/lib/runtime/features.ts` 中的 `parseBoolEnv` 支持 `0` / `false` / `off` / `no` / `disable` / `disabled` 任意假值。关闭后，全局中间件 `src/middleware.ts` 会在请求生命周期最前端直接拦截所有 `/admin`、`/admin/*` 与 `/api/admin/*`（包含密码登录、Google OAuth 与 WebAuthn 接口），统一返回带 `Cache-Control: private, no-store` 与 `X-Robots-Tag: noindex, nofollow` 的 **HTTP 404 Not Found**，不泄露任何后台存在痕迹。
 
-### 6.3 纯 SSG 静态站构建
+### 2.3 纯 SSG 静态站构建
 
 当你执行 `pnpm build:ssg`（或设置 `QUASAR_RUNTIME_MODE=ssg` / `QUASAR_DEPLOY_TARGET=ssg`）时，`getQuasarFeatures()` 会自动将 `enableAdmin`、`enableAlbums` 与 `enableEarthTelemetry` 全部默认关闭，零服务端适配器导出纯静态产物。
 
 ---
 
-## 7. 生产环境高频故障排障手册
+## 3. 生产环境高频故障排障手册
 
 | 报错现象 / HTTP 状态码 | 根因定位 | 精确解决步骤 |
 | :--- | :--- | :--- |
@@ -107,3 +106,9 @@ QUASAR_ENABLE_ADMIN=false
 | **Google 登录弹窗报 `Error 400: origin_mismatch` 或 `403 不在管理员白名单内`** | 1. Google Cloud Console 的「已获授权的 JavaScript 来源」未包含当前精确协议+域名<br>2. 当前谷歌账号邮箱未写入 `ADMIN_GOOGLE_EMAILS` | 核对 Cloud Console 中的 Origin（不含末尾 `/`），等待 5 分钟配置生效；检查 `ADMIN_GOOGLE_EMAILS` 拼写并用英文逗号分隔多个邮箱。 |
 | **GitHub 模式保存文章报 `403` / `404` / `409`** | `403`：PAT 缺少 `Contents: Read and write` 权限或未勾选该仓库<br>`404`：`GITHUB_REPO` 格式错误或 `GITHUB_BRANCH` 不存在<br>`409`：文件在外部被修改导致 `sha` 冲突 | 检查 `GITHUB_REPO` 是否严格为 `owner/repo`；核对 Fine-grained PAT 权限与有效期；遇到 `409` 刷新编辑器重新拉取最新 `sha` 后再保存。 |
 | **连续输错密码被锁 `429 Too Many Requests`** | 触发每 IP 5 次失败锁定 15 分钟的分布式限流 | 等待 15 分钟自动解封；若急需立刻解封，可在 Cloudflare Dashboard → KV → `SESSION` 命名空间中手动删除键 `admin:rl:<你的IP>`。 |
+
+---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [五种鉴权与存储写入](24-admin-auth-and-storage) | [返回 Wiki 首页](Home) | [CSP 架构与自动放行](26-csp-architecture-and-autoflow) |

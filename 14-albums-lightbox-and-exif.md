@@ -1,15 +1,14 @@
----
-title: "云端相册：零闪烁灯箱、EXIF 与 SSG 行为"
-sidebarTitle: "云端相册：灯箱与 EXIF"
-subtitle: "三段式零闪烁全局灯箱流水线、前端 EXIF 拍摄参数解析、Cron 预热与纯静态表现。"
-description: "三段式零闪烁全局灯箱流水线、前端 EXIF 拍摄参数解析、Cron 预热与纯静态表现。"
-category: "核心板块图鉴"
-order: 14
-cover: "/images/wiki/05-albums.webp"
-tags: ["灯箱", "EXIF", "相册"]
+> 🏠 [Wiki 首页](Home) / **核心板块图鉴** / `15 / 31`
+
+# 云端相册：零闪烁灯箱、EXIF 与 SSG 行为
+
+> 三段式零闪烁全局灯箱流水线、前端 EXIF 拍摄参数解析、Cron 预热与纯静态表现。
+
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#灯箱` `#EXIF` `#相册` &nbsp;·&nbsp; ⏱️ **阅读**：约 6 分钟
+
 ---
 
-## 6. 零闪烁全局灯箱三段式流水线（Lightbox）
+## 1. 零闪烁全局灯箱三段式流水线（Lightbox）
 
 全站所有图片点击（`/albums` 瀑布流、`/posts` 文章插图、`/moments` 九宫格动态）共用 `src/islands/lightbox/` 这一套零闪烁灯箱。点击图片后，它拒绝「先黑屏转圈 2 秒再突然闪出大图」的廉价体验，而是执行精密的三段式电影级加载：
 
@@ -40,7 +39,7 @@ tags: ["灯箱", "EXIF", "相册"]
 
 ---
 
-## 7. 前端 EXIF 元数据解析（`exifreader`）
+## 2. 前端 EXIF 元数据解析（`exifreader`）
 
 高清图就绪后，灯箱会自动调用 `parseAndShowExif(highResUrl, item, lbBaseImg, currentToken)`，按需动态 `import('exifreader')`（首屏零体积负担）直接解析图片二进制头部：
 
@@ -52,11 +51,11 @@ tags: ["灯箱", "EXIF", "相册"]
 
 ---
 
-## 8. Cron 定时预热与全量增量索引
+## 3. Cron 定时预热与全量增量索引
 
 配合 Cloudflare Workers 的 Cron Triggers，你的相册和 3D 地球遥测数据可以实现「零冷启动」。
 
-### 8.1 开启 15 分钟定时预热
+### 3.1 开启 15 分钟定时预热
 
 在 `wrangler.toml` 中保留（或添加）定时触发器：
 
@@ -81,13 +80,13 @@ async scheduled(_controller: any, env: Record<string, any>, ctx: any) {
 
 `refreshAlbumsKv()` 会静默拉取 Google Photos 共享相册最新首页，并与 KV 中已有的全相册索引执行 `mergeFreshInitialAlbumPage()` 无损合并，既保证新照片自动上线，又绝不丢失之前翻页积累的老照片。
 
-### 8.2 千张级大相册的全量增量同步（`refreshAlbumsIncrementalStep`）
+### 3.2 千张级大相册的全量增量同步（`refreshAlbumsIncrementalStep`）
 
 Google Photos 共享页首屏单次约返回 200 ~ 300 张照片。如果你的相册有上千张作品，后台系统接口支持调用 `refreshAlbumsIncrementalStep()`，利用 `batchexecute`（RPC ID `snAcKc`）按 Base64Url 编码的游标逐页拉取并按 ID 去重追加进同一个 `CompactAlbumKvPayload`（单次安全上限 30 页），把整本千张相册一次性冷沉淀进 Cloudflare KV。
 
 ---
 
-## 9. 纯静态 SSG 模式行为与部署矩阵
+## 4. 纯静态 SSG 模式行为与部署矩阵
 
 Quasar 支持 5 种运行模式，相册模块由 `src/lib/runtime/features.ts` 统一判定是否启用：
 
@@ -103,9 +102,9 @@ Quasar 支持 5 种运行模式，相册模块由 `src/lib/runtime/features.ts` 
 
 ---
 
-## 10. 进阶 DIY 与常见问题排查（Troubleshooting）
+## 5. 进阶 DIY 与常见问题排查（Troubleshooting）
 
-### 10.1 常用 DIY 定制项
+### 5.1 常用 DIY 定制项
 
 - **调整桌面/平板/手机瀑布流列数**：修改 `src/islands/albums/engine.js` 的 `getColumnCount()`（默认 `>=1024px` 5 列、`>=640px` 4 列、`<640px` 3 列）。
 - **调整分批展开数量**：修改 `src/islands/albums/engine.js` 顶部的 `INITIAL_BATCH = 100` 与 `NEXT_BATCH = 50`（如果相册多为竖构图高清图，可调低至 `60` / `30` 进一步压缩首屏流量）。
@@ -126,7 +125,7 @@ window.openLightbox(
 );
 ```
 
-### 10.2 故障排查清单
+### 5.2 故障排查清单
 
 | 现象 | 常见原因 | 解决方案 |
 | :--- | :--- | :--- |
@@ -136,3 +135,9 @@ window.openLightbox(
 | 缩略图能显示，但点开灯箱后 EXIF 参数条不显示 | Google Photos 在压缩缩略图与部分 `=w1600-no` 图时会剥离相机 EXIF 标签（Google 平台侧隐私策略）；或者该照片本身不含 EXIF | 相册页底栏依然会稳定展示原始像素宽高（`宽 W px × 高 H px`）；若希望 100% 展示完整光圈/快门/ISO，建议将精选摄影作品托管到 R2 并通过「时刻（Moments）」或文章发布，灯箱会直接读取 R2 原图完整 EXIF |
 | 访问 `/albums` 返回 `429 Too Many Requests` | 触发了单 IP 每分钟 1200 次的滑动窗口保护（如被自动化脚本或压测工具高频请求） | 等待响应头 `Retry-After` 指定的秒数后自动恢复；如有超大并发内网共享出口 IP 场景，可在 `src/pages/api/albums.ts` 调高 `ALBUMS_RL_MAX_REQUESTS` |
 | 部署到 GitHub Pages / 纯静态托管后导航栏找不到「相册」 | 纯静态模式（`QUASAR_RUNTIME_MODE=ssg`）下 `filterNavItems()` 自动隐藏了依赖 SSR 的相册入口 | 云端相册依赖服务端代理 `/api/albums`，请改用 Cloudflare Workers（免费额度即可完美运行）或 Node.js 部署 |
+
+---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [云端相册：接入与缓存](13-albums-google-photos) | [返回 Wiki 首页](Home) | [时刻：架构与交互](15-moments-timeline-and-schema) |

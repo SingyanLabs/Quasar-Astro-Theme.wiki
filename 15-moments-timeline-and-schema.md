@@ -1,12 +1,11 @@
----
-title: "时刻时间线：板块架构与交互引擎"
-sidebarTitle: "时刻：架构与交互"
-subtitle: "朋友圈式轻量动态流技术栈、src/content/moments/*.md 规范与前端交互引擎解密。"
-description: "朋友圈式轻量动态流技术栈、src/content/moments/*.md 规范与前端交互引擎解密。"
-category: "核心板块图鉴"
-order: 15
-cover: "/images/wiki/06-moments.webp"
-tags: ["时刻", "时间线", "交互"]
+> 🏠 [Wiki 首页](Home) / **核心板块图鉴** / `16 / 31`
+
+# 时刻时间线：板块架构与交互引擎
+
+> 朋友圈式轻量动态流技术栈、src/content/moments/*.md 规范与前端交互引擎解密。
+
+📂 **领域**：核心板块图鉴 &nbsp;·&nbsp; 🏷️ **标签**：`#时刻` `#时间线` `#交互` &nbsp;·&nbsp; ⏱️ **阅读**：约 8 分钟
+
 ---
 
 长文（Posts）适合沉淀体系化的深度思考，而日常生活里更多的是转瞬即逝的片刻——一杯深夜热美式、一段刚调通的动画曲线、一张随手拍下的晚霞。**时刻（Moments）** 是 Quasar v2.0.0 内置的轻量级微动态时间线板块：它把「朋友圈 / 即刻」的随手记录感与独立博客的永久数据主权合二为一，既能在桌面端提供双栏时间轴沉浸浏览，也能在手机端一键切换完整信息流与紧凑列表，更自动为每一条动态生成自带 `SocialMediaPosting` 结构化数据的独立 SEO 单页 `/moments/[slug]`。
@@ -189,3 +188,7 @@ comments:
 - **点击任意配图呼出灯箱**：`engine.js` 收集当前卡片 `.detail-media-grid` 下的全部图片，构造包含 `src`、`previewSrc`、原始 `exifSrc`（保留 `momentsData` 里的原始 URL 供 EXIF 解析）、`title`、`date`、`location` 的画廊数组，并把被点击的 `<img>` 作为 `originEl` 派发 `quasar:open-lightbox`，触发原位飞入零闪烁预览。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [云端相册：灯箱与 EXIF](14-albums-lightbox-and-exif) | [返回 Wiki 首页](Home) | [时刻：SEO 与 DIY](16-moments-seo-r2-and-diy) |

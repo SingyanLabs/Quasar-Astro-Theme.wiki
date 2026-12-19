@@ -1,15 +1,14 @@
----
-title: "LaTeX / KaTeX 数学公式排版实景演示"
-sidebarTitle: "LaTeX / KaTeX 公式"
-subtitle: "零客户端运行时开销的服务端 KaTeX 数学公式渲染效果，涵盖行内公式、矩阵与物理方程。"
-description: "零客户端运行时开销的服务端 KaTeX 数学公式渲染效果，涵盖行内公式、矩阵与物理方程。"
-category: "写作排版与定制"
-order: 8
-cover: "/images/wiki/03-posts.webp"
-tags: ["LaTeX", "KaTeX", "数学公式"]
+> 🏠 [Wiki 首页](Home) / **写作排版与定制** / `09 / 31`
+
+# LaTeX / KaTeX 数学公式排版实景演示
+
+> 零客户端运行时开销的服务端 KaTeX 数学公式渲染效果，涵盖行内公式、矩阵与物理方程。
+
+📂 **领域**：写作排版与定制 &nbsp;·&nbsp; 🏷️ **标签**：`#LaTeX` `#KaTeX` `#数学公式` &nbsp;·&nbsp; ⏱️ **阅读**：约 3 分钟
+
 ---
 
-## 三、LaTeX / KaTeX 数学排版实景演示
+## 1. LaTeX / KaTeX 数学排版实景演示
 
 Quasar 在 `astro.config.mjs` 中通过 `remark-math` + `rehype-katex`（配置 `{ strict: false, trust: true }`）实现**构建期纯静态公式编译**——所有数学符号直接输出为语义化 HTML + MathML，浏览器端无需下载任何 JS 渲染引擎。下面是一组涵盖行内公式、块级公式、多行对齐、矩阵、分段函数以及物理/机器学习经典方程的实景测试样例：
 
@@ -84,3 +83,7 @@ $$
 > **排版避坑提示**：在 Markdown 正文中书写普通金额（如 `\$19.99` 到 `\$49.99`）时，如果同一段落出现两个美元符号 `$`，`remark-math` 会将其误判为行内数学公式。请用反斜杠转义 `\$` 或直接写作 `USD 19.99`。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [文章架构与写作规范](07-posts-architecture-and-markdown) | [返回 Wiki 首页](Home) | [全站 DIY 视觉定制](09-theme-diy-customization) |

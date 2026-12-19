@@ -1,12 +1,11 @@
----
-title: "Admin 后台：ReScript 安全内核与 TOTP 向导"
-sidebarTitle: "Admin 架构与 TOTP"
-subtitle: "ReScript 11 强类型鉴权内核、7 大后台孤岛与 pnpm admin:secret 密钥二维码生成实战。"
-description: "ReScript 11 强类型鉴权内核、7 大后台孤岛与 pnpm admin:secret 密钥二维码生成实战。"
-category: "后台与安全内核"
-order: 23
-cover: "/images/wiki/10-admin.webp"
-tags: ["Admin", "ReScript", "TOTP"]
+> 🏠 [Wiki 首页](Home) / **后台与安全内核** / `24 / 31`
+
+# Admin 后台：ReScript 安全内核与 TOTP 向导
+
+> ReScript 11 强类型鉴权内核、7 大后台孤岛与 pnpm admin:secret 密钥二维码生成实战。
+
+📂 **领域**：后台与安全内核 &nbsp;·&nbsp; 🏷️ **标签**：`#Admin` `#ReScript` `#TOTP` &nbsp;·&nbsp; ⏱️ **阅读**：约 11 分钟
+
 ---
 
 Quasar v2.0.0 内置了一套**零外部数据库、零第三方 CMS 依赖、面向边缘计算原生设计的在线管理工作台 `/admin`**。你不需要额外维护 Headless CMS、MySQL 或独立后台服务器：只要在浏览器中打开 `/admin`，就能在手机、平板或任何陌生电脑上完成 Markdown 写作、LRC 歌词校准、R2 媒体上传、在线编辑 `src/config.ts`、热更新全站 CSP 白名单以及审计登录安全态势。
@@ -178,3 +177,7 @@ pnpm wrangler secret put ADMIN_TOTP_SECRET
 4. 点击 **Deploy / Save** 生效。保存后 Secret 值将永久不可明文回看，只能覆盖更新。
 
 ---
+
+| ⬅️ 上一篇 | 🏠 目录 | 下一篇 ➡️ |
+| :--- | :---: | ---: |
+| [挂件与开屏动效](22-widgets-intro-and-faq) | [返回 Wiki 首页](Home) | [五种鉴权与存储写入](24-admin-auth-and-storage) |
